@@ -44,7 +44,7 @@ The [manifest](manifest.json) declares `tailscale_client`. This first-party exte
 
 ## Build the Rust widget logic
 
-The [Rust guest](rust/src/lib.rs) implements the [Nooken Rust plugin SDK](https://github.com/nooken-dev/nooken/tree/main/sdk/rust) and exports the API 1 entry point. The [host](godot/plugin.gd) owns the native HUD and CLI. It sends the guest only the locale, connection state and two counts. Device names, addresses and file paths stay outside the guest. The [worker adapter](godot/summary.gd) ignores superseded replies. Offline Web previews without the native worker use a local count.
+The [Rust guest](rust/src/lib.rs) uses the [Nooken Rust SDK](https://crates.io/crates/nooken) and exports the API 1 entry point. The [host](godot/plugin.gd) owns the native HUD and CLI. It sends the guest only the locale, connection state and two counts. Device names, addresses and file paths stay outside the guest. The [worker adapter](godot/summary.gd) ignores superseded replies. Offline Web previews without the native worker use a local count.
 
 Run these commands from the repository root with Rust 1.94 or later and the default Cargo target directory.
 

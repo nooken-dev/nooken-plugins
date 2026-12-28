@@ -1,6 +1,6 @@
 [package]
 name = "nooken-christmas"
-version = "1.1.0"
+version = "1.1.1"
 edition = "2024"
 rust-version = "1.94"
 publish = false
@@ -9,7 +9,7 @@ publish = false
 crate-type = ["cdylib"]
 
 [dependencies]
-nooken = { path = "../../../sdk/rust", version = "0.3.0" }
+nooken = "0.3"
 
 [profile.release]
 opt-level = 3
