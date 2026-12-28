@@ -1,0 +1,17 @@
+{
+  "id": "nooken.tailscale",
+  "name": "Tailscale",
+  "version": "1.1.0",
+  "build_api": 1,
+  "min_game_version": "1.8.1",
+  "description": "See which devices are online, copy your Tailscale IP, and manage your connection from the island.",
+  "category": "tools",
+  "permissions": ["tailscale_client"],
+  "badge": "tailscale",
+  "wasm": "status.wasm",
+  "media": [
+    {"type": "image", "path": "media/widget.webp", "caption": "Your Tailscale IP and online devices on the island HUD."},
+    {"type": "image", "path": "media/devices.webp", "caption": "Find a device, copy its address, or send a file with Taildrop."},
+    {"type": "image", "path": "media/compact.webp", "caption": "Connection status in a narrow widget with the game theme."}
+  ]
+}

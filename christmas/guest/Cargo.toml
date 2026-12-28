@@ -1,0 +1,18 @@
+[package]
+name = "nooken-christmas"
+version = "1.1.0"
+edition = "2024"
+rust-version = "1.94"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+nooken-plugin-sdk = { path = "../../../sdk/rust", version = "0.3.0" }
+
+[profile.release]
+opt-level = 3
+lto = true
+panic = "abort"
+strip = true

@@ -1,0 +1,63 @@
+{
+  "id": "nooken.hermes",
+  "api": 1,
+  "name": "Hermes Agent",
+  "version": "1.4.0",
+  "min_game_version": "1.7.1",
+  "description": "Meet Hermes on the island, follow her activity, and open the official Hermes Webapp.",
+  "category": "agents",
+  "icon": "media/hermes.png",
+  "wasm": "hermes.wasm",
+  "permissions": [
+    "loopback_http"
+  ],
+  "setup": {
+    "ubuntu_packages": ["git", "curl", "python3"],
+    "publisher": {
+      "name": "Nous Research",
+      "url": "https://hermes-agent.nousresearch.com/",
+      "command": "curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash"
+    }
+  },
+  "commands": [
+    {
+      "id": "open-dashboard",
+      "name": "Open Hermes dashboard"
+    }
+  ],
+  "package_url": "https://github.com/nooken-dev/nooken-plugins/releases/download/hermes-v1.4.0/hermes.zip",
+  "media": [
+    {
+      "type": "image",
+      "path": "media/hermes-island.webp",
+      "caption": "Hermes on the island"
+    },
+    {
+      "type": "image",
+      "path": "media/hermes-working.webp",
+      "caption": "Hermes uses her laptop during a tool call"
+    },
+    {
+      "type": "video",
+      "path": "media/hermes-demo.mp4",
+      "poster": "media/hermes-working.webp",
+      "caption": "Enable Hermes, see her island activity, and click her to open the Hermes Webapp in Chrome"
+    },
+    {
+      "type": "image",
+      "path": "media/hermes-dashboard.webp",
+      "caption": "The official Hermes Webapp after clicking Hermes on the island"
+    }
+  ],
+  "local_service": {
+    "port": 37453,
+    "status_path": "/activity",
+    "page_path": "/dashboard",
+    "command": "open-dashboard"
+  },
+  "visitor": {
+    "name": "Hermes",
+    "asset": "messenger.glb",
+    "command": "open-dashboard"
+  }
+}

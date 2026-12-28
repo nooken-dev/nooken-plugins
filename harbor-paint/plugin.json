@@ -1,0 +1,45 @@
+{
+  "id": "example.harbor-paint",
+  "name": "Harbor Paint",
+  "version": "1.0.4",
+  "api": 1,
+  "min_game_version": "1.6.3",
+  "description": "Give game and add-on controls a violet palette, larger labels, and clearer focus rings.",
+  "host_theme": {
+    "colors": {
+      "light": {
+        "button_face": "#f2ebff",
+        "control_outline": "#63469e",
+        "button_focus": "#834cde",
+        "settings.navigation": "#e6d9f9",
+        "mint": "#eee7fd",
+        "active": "#e3d8ff",
+        "active_ink": "#402663",
+        "active_outline": "#49336f",
+        "active_lip": "#b79ce9"
+      },
+      "dark": {
+        "button_face": "#353149",
+        "control_outline": "#af94e6",
+        "button_focus": "#dec6ff",
+        "settings.navigation": "#423564",
+        "mint": "#3b3653",
+        "active": "#483870",
+        "active_ink": "#f6ecff",
+        "active_outline": "#c1a7fa",
+        "active_lip": "#7c60b3"
+      }
+    },
+    "metrics": {
+      "font_caption": 15,
+      "font_small": 17,
+      "font_body": 19,
+      "space_gap": 11,
+      "space_md": 13,
+      "space_lg": 17,
+      "line_rule": 2,
+      "line_focus": 3,
+      "radius_small": 8
+    }
+  }
+}
