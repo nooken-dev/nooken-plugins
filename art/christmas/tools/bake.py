@@ -10,8 +10,8 @@ sys.path[:0] = [str(here), str(here.parent / "scenery")]
 
 import craft
 
-root = here.parents[1]
-craft.out = root / "plugins/christmas/godot/meshes"
+root = here.parents[2]
+craft.out = root / "christmas/godot/meshes"
 craft.out.mkdir(parents=True, exist_ok=True)
 catalog = json.loads((root / "platform/bridge/catalog.json").read_text())
 models = [key for key, spec in catalog.items() if spec["section"] == "Christmas"]
