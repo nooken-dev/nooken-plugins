@@ -10,7 +10,7 @@ from mathutils import Matrix
 
 
 HERE = Path(__file__).resolve().parent
-OUTPUT = HERE.parents[1] / "moon/godot"
+OUTPUT = HERE.parents[1] / "plugins/moon/godot"
 EFFECTS = {"basalt": "Rock", "dust_clump": "Smoke", "ember": "Ember", "exhaust": "Jet"}
 ASSEMBLIES = {
     "moon_habitat_Craft", "moon_habitat_Hatch", "moon_greenhouse_Craft", "moon_greenhouse_Glass",

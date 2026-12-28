@@ -15,19 +15,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          path: game/plugins
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
       - name: Build and verify the release archives
-        working-directory: game/plugins
         run: |
           rustup toolchain install 1.94 --profile minimal --target wasm32-unknown-unknown
           export RUSTUP_TOOLCHAIN=1.94
-          cargo check --locked --target wasm32-unknown-unknown --manifest-path christmas/guest/Cargo.toml
-          cargo check --locked --target wasm32-unknown-unknown --manifest-path tailscale/rust/Cargo.toml
-          cargo test --locked --manifest-path tailscale/rust/Cargo.toml
+          cargo check --locked --target wasm32-unknown-unknown --manifest-path plugins/christmas/guest/Cargo.toml
+          cargo check --locked --target wasm32-unknown-unknown --manifest-path plugins/tailscale/rust/Cargo.toml
+          cargo test --locked --manifest-path plugins/tailscale/rust/Cargo.toml
           python -m unittest discover -s tests
           python scripts/build_releases.py "$RUNNER_TEMP/releases"
       - uses: actions/upload-artifact@v4
@@ -60,7 +58,7 @@ jobs:
             if gh release view "$tag" >/dev/null 2>&1; then
               continue
             fi
-            notes="See the [plugin README](https://github.com/$GH_REPO/tree/$tag/$slug) for setup and game requirements."
+            notes="See the [plugin README](https://github.com/$GH_REPO/tree/$tag/plugins/$slug) for setup and game requirements."
             if [[ "$slug" == hermes ]]; then
               notes="$notes Download [the UI guide](https://github.com/$GH_REPO/releases/download/$tag/guide.html#guide-hermes) and open it offline."
             fi
