@@ -3,8 +3,10 @@ const SPACE := preload("res://plugins/external/moon/space.gdshader")
 const Motes := preload("res://plugins/external/moon/motes.gd")
 const DUST := preload("res://plugins/external/moon/comet_dust.gdshader")
 const LAND := preload("res://plugins/external/moon/earth.svg")
+const U := preload("res://ui/paint.gd")
 const EARTH := Vector3(.315,.124,-1.)
 const Models := preload("res://plugins/external/moon/models.gd")
+static var _field: ImageTexture
 static var _sequence := 0
 
 # The view selects a patch of sky only when a pass starts. After that
@@ -16,6 +18,12 @@ var _projection := 0.
 var _slope := 0.
 var _side := 1.
 var _tint := 0.
+
+
+static func set_weather(paint: ShaderMaterial, weather, still: Variant = null) -> void:
+    # The island emitter is sheltered here, but its selected mode stays live.
+    paint.set_shader_parameter("weather",weather.MODES.find(weather.mode))
+    paint.set_shader_parameter("still",U.reduced_motion if still==null else still)
 
 
 func advance(sky: MeshInstance3D, camera: Camera3D, delta: float) -> void:
@@ -52,11 +60,27 @@ func advance(sky: MeshInstance3D, camera: Camera3D, delta: float) -> void:
         _duration = 0.
 
 
+static func noise_field() -> ImageTexture:
+    if not _field:
+        # The GPU interpolates this repeatable random field. Cloud detail
+        # and the star shutter are evaluated at the viewport resolution.
+        var rng := RandomNumberGenerator.new()
+        rng.seed = 19571004
+        var bytes := PackedByteArray()
+        bytes.resize(256*256*4)
+        for i in 256*256: bytes.encode_u32(i*4,rng.randi())
+        var noise := Image.create_from_data(256,256,false,Image.FORMAT_RGBA8,bytes)
+        noise.generate_mipmaps()
+        _field = ImageTexture.create_from_image(noise)
+    return _field
+
+
 static func material() -> ShaderMaterial:
     var sky := ShaderMaterial.new()
     sky.shader = SPACE
     sky.set_shader_parameter("strokes",preload("res://world/scenery/strokes.res"))
     sky.set_shader_parameter("land",LAND)
+    sky.set_shader_parameter("field",noise_field())
     return sky
 
 

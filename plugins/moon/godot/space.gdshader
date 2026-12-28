@@ -4,6 +4,8 @@ render_mode unshaded, cull_disabled, fog_disabled, shadows_disabled;
 #include "res://plugins/external/moon/comet.gdshaderinc"
 
 uniform float elapsed = 0.;
+uniform int weather = 0; // Clear, Rain, Snow
+uniform bool still = false;
 uniform mat3 comet_axes;
 uniform vec4 comet;   // position and tangent on the sky at the start of the pass
 uniform vec4 passage; // projection, seconds, opacity, colour variation
@@ -52,6 +54,8 @@ vec3 stars(vec2 p, float density, float power) {
         power * ((.32+rare)*core+rare*(glint*.6+.23/(1.+d*d)));
 }
 
+#include "res://plugins/external/moon/earth_weather.gdshaderinc"
+
 // Ray against a lit globe. Oceans darken toward the terminator, with
 // separate layers for coastal water, wind-bent clouds and the blue limb.
 vec3 earth(vec3 bg, vec3 ray) {
@@ -62,9 +66,22 @@ vec3 earth(vec3 bg, vec3 ray) {
     vec2 q = vec2(dot(ray,east),dot(ray,north))/radius;
     float r = length(q);
     if (r>2.6 || dot(centre,ray)<0.) return bg;
+    float t = still ? 0. : (porthole ? TIME : elapsed);
+    vec3 sky_light = vec3(0.);
     vec3 halo = vec3(.041,.63,.96);
-    bg += halo*(.12*exp(-3.*abs(r-1.))+.73*exp(-21.*abs(r-1.)));
-    if (r>1.01) return bg;
+    if (weather==2) {
+        halo = vec3(.028,.37,.83);
+        sky_light = polar_lights(q,r,t);
+    } else if (weather==1) {
+        halo = mix(halo,vec3(.32,.10,.71),smoothstep(-.5,.6,q.x-q.y));
+        vec2 dawn = q-vec2(.915,-.404);
+        float glow = .48+.26*sin(t*2.+sin(t*1.7));
+        sky_light = vec3(1.54,.34,.015)*glow*exp(-dot(dawn,dawn)*3.5-6.*abs(r-1.));
+        sky_light += vec3(2.5,.87,.21)*exp(-39.*abs(r-1.)-3.*dot(dawn,dawn));
+    }
+    float limb = abs(r-1.);
+    bg += halo*(.12*exp(-3.*limb)+.73*exp(-21.*limb));
+    if (r>1.01) return bg+sky_light;
     vec3 n = vec3(q,sqrt(max(.0,1.-r*r)));
     float sun = dot(n, normalize(vec3(-.76,.47,.48)));
     vec3 globe = vec3(n.x*.95-n.y*.31,n.x*.31+n.y*.95,n.z);
@@ -76,14 +93,24 @@ vec3 earth(vec3 bg, vec3 ray) {
     float coast = texture(land,uv+vec2(detail-.5,winds-.5)*.012).r;
     vec3 water = mix(vec3(.007,.083,.347),vec3(.024,.66,.647),.73*winds+.46*coast);
     vec3 fields = mix(vec3(.081,.39,.156),vec3(.781,.63,.183),smoothstep(.46,.87,winds+.2*detail));
-    vec3 base = mix(water,fields,smoothstep(.25,.65,coast));
+    float land_mask = smoothstep(.25,.65,coast);
+    vec3 base = mix(water,fields,land_mask);
     f.y += sin(f.x*1.8+f.y*.6+winds*5.)*.25;
     float mist = texture(strokes,f*vec2(.14,.36)+winds*.17+vec2(elapsed*.008,0.)).r*.64+detail*.36;
-    base = mix(base,vec3(1.23,1.15,1.08),smoothstep(.51,.68,mist)*.92);
+    float cover = smoothstep(.51,.68,mist)*.92;
+    if (weather==1) {
+        cover *= smoothstep(.32,.85,length(q+vec2(.29,.22)));
+    } else if (weather==2) {
+        sky_light += ice_sheets(globe,t,land_mask,base);
+        cover *= .42;
+    }
+    base = mix(base,vec3(1.23,1.15,1.08),cover);
     vec3 day = base*(.06+1.42*max(sun,0.)) + vec3(.004,.02,.08);
-    day += (vec3(.13,.54,1.)+max(0.,sun)*.94)*pow(r,7.)*.79;
+    if (weather==1) day = superstorm(n,sun,t,day);
+    vec3 rim = weather==0 ? vec3(.13,.54,1.) : halo+vec3(.075,.19,0.);
+    day += (rim+max(0.,sun)*.94)*pow(r,7.)*.79;
     day += vec3(.39,1.07,1.26)*smoothstep(.945,1.,r);
-    return mix(day,bg,smoothstep(.985,1.01,r));
+    return mix(day,bg,smoothstep(.985,1.01,r))+sky_light;
 }
 
 vec3 flyby(vec3 d) {

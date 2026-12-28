@@ -100,11 +100,11 @@ func build_interior(stage) -> void:
     stage.surface = globe
     stage.room_shell.add_child(globe)
     globe.build(stage, _landscape)
-    _app.applied_settings.connect(globe.refresh_motion)
+    _app.applied_settings.connect(globe.refresh_effects)
 
 
 func build_room(stage) -> void:
-    Cabin.build(stage)
+    Cabin.build(stage, _app)
 
 
 func open_door(model: Node3D, amount: float) -> void:

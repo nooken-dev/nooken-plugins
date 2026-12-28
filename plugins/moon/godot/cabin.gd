@@ -4,6 +4,11 @@ const Kit := preload("res://plugins/external/moon/kit.gd")
 const Heavens := preload("res://plugins/external/moon/heavens.gd")
 
 
+class Porthole extends MeshInstance3D:
+    func refresh_sky(weather) -> void:
+        Heavens.set_weather(material_override,weather)
+
+
 static func furnish(db, room: String) -> Array:
     var plan := preload("res://runtime/seed.gd").new()
     plan.db = db
@@ -18,7 +23,7 @@ static func furnish(db, room: String) -> Array:
 
 
 # Pressure hull sections use the host's normal wall cutaway and floor brush.
-static func build(stage) -> void:
+static func build(stage, app) -> void:
     var size: Vector2 = stage.db.dimensions(stage.db.area)
     var style: int = stage.db.objects[stage.db.area].style
     # The camera can see over the cutaway hull. Use the same star field
@@ -44,12 +49,15 @@ static func build(stage) -> void:
             panel.transform = Transform3D(rot, at)
             panel.set_meta("normal", Vector2(rot.z.x, rot.z.z))
             if not window: continue
-            var port := MeshInstance3D.new()
+            var port := Porthole.new()
+            port.name = "Porthole"
             port.mesh = Models.mesh(&"cabin_lens")
             port.transform = Transform3D(Basis(Vector3.RIGHT, PI*.5), Vector3(0.,1.64,.181))
             port.material_override = Heavens.material()
             port.material_override.set_shader_parameter("porthole",true)
             port.material_override.set_shader_parameter("port_yaw",float(i)*PI*.5+(.93 if j>0 else 0.))
+            port.refresh_sky(stage.weather)
+            app.applied_settings.connect(port.refresh_sky.bind(stage.weather))
             panel.add_child(port)
 
 

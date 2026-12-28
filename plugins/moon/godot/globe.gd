@@ -61,8 +61,8 @@ func build(stage, spec: Dictionary) -> void:
     add_child(_rover_dust)
     add_child(_rover_tracks)
     Suit.equip(stage.player)
-    refresh_motion()
-    GameConfig.watch(self,["preferences.display","profile","world.lighting"],refresh_motion)
+    refresh_effects()
+    GameConfig.watch(self,["preferences.display","profile","world.lighting"],refresh_effects)
 
 
 static func warm_graphics(samples: Node3D, spec: Dictionary) -> void:
@@ -99,8 +99,9 @@ static func _focus_plane() -> MeshInstance3D:
     return plane
 
 
-func refresh_motion() -> void:
+func refresh_effects() -> void:
     _still = GameConfig.preferred(_stage.db.settings,"preferences.display","reduced_motion",false)
+    Heavens.set_weather(_sky.material_override,_stage.weather,_still)
     _dust.visible = not _still
     _rover_dust.visible = not _still
     if _still:

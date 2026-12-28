@@ -39,7 +39,7 @@ func _ready() -> void:
     _beam.shader = preload("res://plugins/external/moon/relay.gdshader")
     # Refract the finished frame, including glass and translucent sparks.
     # This also gives both rooms the same colour response inside the gate.
-    _beam.set_shader_parameter("field",preload("res://plugins/external/moon/launch.gd").noise_field())
+    _beam.set_shader_parameter("field",preload("res://plugins/external/moon/heavens.gd").noise_field())
     _screen.material = _beam
     _screen.mouse_filter = Control.MOUSE_FILTER_IGNORE
     _screen.hide()
