@@ -6,13 +6,15 @@ Official extensions and installable add-ons for [Nooken](https://nooken.dev). Br
 | --- | --- |
 | [Harbor Colors](harbor-colors/) | [Christmas](christmas/) |
 | [Harbor Notes](harbor-notes/) | [Moon](moon/) |
-| [Harbor Paint](harbor-paint/) | [Snapmaker U1](snapmaker/) |
-| [Harbor Robot](harbor-robot/) | [Tailscale](tailscale/) |
+| [Harbor Paint](harbor-paint/) | [Tailscale](tailscale/) |
+| [Harbor Robot](harbor-robot/) | |
 | [Hermes Agent](hermes/) | |
 | [Neutral UI](neutral-theme/) | |
 | [Office](office/) | |
 
-Install profile ZIPs from **Settings → Integrations → Plugins → Install from ZIP**. Build-time extensions use the game’s internal Godot interfaces. To build with them, initialize the game’s pinned `plugins` submodule or unpack the versioned source ZIPs and point `NOOKEN_PLUGIN_SOURCE` to their parent directory. The [game plugin guide](https://github.com/nooken-dev/nooken/blob/main/docs/Plugins.md) covers both paths.
+Search for installable plugins in **Settings → Integrations → Plugins → Browse plugins**, or run the install command from the catalog in a Linux or WSL terminal. Build-time extensions use the game’s internal Godot interfaces. To build with them, initialize the game’s pinned `plugins` submodule or unpack the versioned source ZIPs and point `NOOKEN_PLUGIN_SOURCE` to their parent directory. The [game plugin guide](https://github.com/nooken-dev/nooken/blob/main/docs/Plugins.md) covers both paths.
+
+[Snapmaker U1](https://github.com/milewski/nooken-snapmaker-u1-plugin) is published by milewski. Search for it in Nooken or run `nooken plugin install milewski-nooken-snapmaker-u1-plugin`.
 
 ## Build and release
 

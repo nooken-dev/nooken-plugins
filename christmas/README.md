@@ -6,7 +6,7 @@ Build a winter village with 24 seasonal pieces and three ready-to-place layouts.
 
 ## Get started
 
-1. Open the [Christmas plugin page](https://plugins.nooken.dev/christmas/) and choose **Install in Nooken**. You can also paste `nooken plugin install christmas` into **Browse plugins** in the game.
+1. Search for Christmas in **Settings → Integrations → Plugins → Browse plugins**, or run `nooken plugin install christmas` in a Linux or WSL terminal.
 2. Enable **Christmas in Nooken** under **Settings → Integrations → Plugins**.
 3. Open **Builder → Christmas** to choose an individual piece or place a layout.
 

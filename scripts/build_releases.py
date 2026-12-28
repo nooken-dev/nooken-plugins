@@ -1,6 +1,7 @@
 """Build the archives published by the official plugin release workflow."""
 
 import argparse
+from base64 import b64encode
 import json
 from pathlib import Path
 import shutil
@@ -14,6 +15,21 @@ from plugin_versions import version_parts
 ROOT = Path(__file__).resolve().parents[1]
 SAMPLES = ("harbor-colors", "harbor-notes", "harbor-paint", "harbor-robot", "neutral-theme")
 ZIP_PLUGINS = (*SAMPLES, "hermes", "office")
+
+
+def hermes_guide(source: Path, target: Path, version: str) -> None:
+    guide = (source / "guide.html").read_text(encoding="utf-8")
+    download = f"https://github.com/nooken-dev/nooken-plugins/releases/download/hermes-v{version}/hermes.zip"
+    guide = guide.replace('href="hermes.zip"', f'href="{download}"')
+    media = {
+        "media/hermes-setup.webp": "image/webp",
+        "media/hermes-working.webp": "image/webp",
+        "media/hermes-demo.mp4": "video/mp4",
+    }
+    for file, mime in media.items():
+        data = b64encode((source / file).read_bytes()).decode("ascii")
+        guide = guide.replace(f'"{file}"', f'"data:{mime};base64,{data}"')
+    (target / "guide.html").write_text(guide, encoding="utf-8")
 
 
 def build_zip(slug: str, source: Path, target: Path, manifest: dict) -> None:
@@ -35,7 +51,7 @@ def build_zip(slug: str, source: Path, target: Path, manifest: dict) -> None:
         with ZipFile(target / "hermes-observer.zip", "w", ZIP_DEFLATED) as companion:
             for filename in ("serve.py", "nooken/plugin.yaml", "nooken/__init__.py"):
                 companion.write(observer / filename, filename)
-        shutil.copyfile(source / "guide.html", target / "guide.html")
+        hermes_guide(source, target, manifest["version"])
 
     with ZipFile(archive) as bundle:
         packaged = json.loads(bundle.read("plugin.json"))
