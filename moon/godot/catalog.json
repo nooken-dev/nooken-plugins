@@ -1,0 +1,76 @@
+{
+  "moon_habitat": {
+    "room": true,
+    "plugin": "nooken.moon",
+    "locations": ["moon"],
+    "name": "Lunar habitat",
+    "search": "moon base house cottage airlock dome",
+    "placement": {"allow": ["dry"]},
+    "section": "Moon",
+    "size": [5.8, 4.4, 4.4]
+  },
+  "moon_greenhouse": {
+    "plugin": "nooken.moon",
+    "locations": ["moon"],
+    "name": "Orchard dome",
+    "search": "greenhouse garden orange tree biodome",
+    "placement": {"allow": ["dry"]},
+    "section": "Moon",
+    "size": [3, 3, 2.8]
+  },
+  "moon_rover": {
+    "plugin": "nooken.moon",
+    "locations": ["moon"],
+    "name": "Lunar rover",
+    "search": "buggy car vehicle wheels",
+    "placement": {"allow": ["dry"]},
+    "section": "Moon",
+    "size": [2.2, 3, 2.15]
+  },
+  "moon_dish": {
+    "plugin": "nooken.moon",
+    "locations": ["moon"],
+    "name": "Tracking dish",
+    "search": "satellite antenna radio telescope radar",
+    "placement": {"allow": ["dry"]},
+    "section": "Moon",
+    "size": [2.4, 2.4, 3.4]
+  },
+  "moon_solar": {
+    "plugin": "nooken.moon",
+    "locations": ["moon"],
+    "name": "Solar array",
+    "search": "photovoltaic panels power energy",
+    "placement": {"allow": ["dry"]},
+    "section": "Moon",
+    "size": [3, 1.5, 1.8]
+  },
+  "moon_flag": {
+    "plugin": "nooken.moon",
+    "locations": ["moon"],
+    "name": "Expedition flag",
+    "search": "nooken pennant banner pole",
+    "placement": {"allow": ["dry"]},
+    "section": "Moon",
+    "size": [1.6, 0.6, 2.65]
+  },
+  "moon_crate": {
+    "plugin": "nooken.moon",
+    "locations": ["moon"],
+    "name": "Cargo crate",
+    "search": "supplies box cargo freight",
+    "placement": {"allow": ["dry"]},
+    "section": "Moon",
+    "size": [1.2, 0.8, 0.8],
+    "surface": true
+  },
+  "moon_beacon": {
+    "plugin": "nooken.moon",
+    "locations": ["moon"],
+    "name": "Landing beacon",
+    "search": "light lamp runway marker",
+    "placement": {"allow": ["dry"]},
+    "section": "Moon",
+    "size": [0.6, 0.6, 1.25]
+  }
+}

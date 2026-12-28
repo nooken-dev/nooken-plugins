@@ -1,0 +1,2 @@
+{"api": 1,
+  "min_game_version": "1.6.1", "colors": {"dark": {"fog": "#334d43", "ink": "#e6f1e8", "paper": "#25372d", "pine": "#a6dcc1", "soft": "#bed4c4", "white": "#2c3e35"}, "light": {"fog": "#e0edde", "ink": "#183a32", "paper": "#edf4e7", "pine": "#216451", "soft": "#3e6150", "white": "#f4faf0"}}, "description": "Place a harbor marker on the sample island.", "id": "example.harbor-notes", "models": [{"asset": "marker.glb", "id": "marker", "name": "Harbor marker"}], "name": "Harbor Notes", "version": "1.0.3"}

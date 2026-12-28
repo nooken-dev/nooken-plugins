@@ -1,0 +1,28 @@
+{
+  "api": 1,
+  "color_overrides": {
+    "example.harbor-notes": {
+      "dark": {
+        "fog": "#554260",
+        "ink": "#f4e9f8",
+        "paper": "#352b3b",
+        "pine": "#e5bae9",
+        "soft": "#d7bfdc",
+        "white": "#3f3149"
+      },
+      "light": {
+        "fog": "#efdecd",
+        "ink": "#4b3028",
+        "paper": "#f6ebe0",
+        "pine": "#884c35",
+        "soft": "#6c4b41",
+        "white": "#fff6eb"
+      }
+    }
+  },
+  "description": "Recolor Harbor Notes when enabled.",
+  "id": "example.harbor-colors",
+  "min_game_version": "1.6.3",
+  "name": "Harbor Colors",
+  "version": "1.0.3"
+}

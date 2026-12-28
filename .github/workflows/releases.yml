@@ -1,0 +1,74 @@
+name: Official plugins
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: nooken-dev/nooken
+          ref: f8090fa13a7a08aa96e2998bcefca602d100e561
+          sparse-checkout: sdk/rust
+          path: game
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: game/plugins
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Build and verify the release archives
+        working-directory: game/plugins
+        run: |
+          rustup toolchain install 1.94 --profile minimal --target wasm32-unknown-unknown
+          export RUSTUP_TOOLCHAIN=1.94
+          cargo test --locked --manifest-path ../sdk/rust/Cargo.toml
+          python -m unittest discover -s tests
+          python scripts/build_releases.py "$RUNNER_TEMP/releases"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plugin-releases
+          path: ${{ runner.temp }}/releases
+          if-no-files-found: error
+
+  publish:
+    if: github.repository == 'nooken-dev/nooken-plugins' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-24.04
+    concurrency: official-plugin-releases
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: plugin-releases
+          path: releases
+      - name: Publish new versions from main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          for directory in releases/*; do
+            tag=${directory##*/}
+            slug=${tag%-v*}
+            if gh release view "$tag" >/dev/null 2>&1; then
+              continue
+            fi
+            notes="See the [plugin README](https://github.com/$GH_REPO/tree/$tag/$slug) for setup and game requirements."
+            if [[ "$slug" == hermes ]]; then
+              notes="$notes Download [the UI guide](https://github.com/$GH_REPO/releases/download/$tag/guide.html#guide-hermes) and open it offline."
+            fi
+            gh release create "$tag" "$directory"/* --target "$GITHUB_SHA" --latest=false \
+              --title "$tag" --notes "$notes"
+          done
