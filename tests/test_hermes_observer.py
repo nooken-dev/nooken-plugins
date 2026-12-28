@@ -8,7 +8,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 
-SOURCE = Path(__file__).resolve().parents[1] / "hermes/observer/nooken/__init__.py"
+SOURCE = Path(__file__).resolve().parents[1] / "plugins/hermes/observer/nooken/__init__.py"
 
 
 class HermesObserverTest(unittest.TestCase):

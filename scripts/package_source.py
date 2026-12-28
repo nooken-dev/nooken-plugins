@@ -10,17 +10,18 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 from plugin_versions import build_manifest
 
 ROOT = Path(__file__).resolve().parents[1]
+PLUGIN_ROOT = ROOT / "plugins"
 PLUGINS = ("christmas", "moon", "tailscale")
 
 
 def package(name: str, output: Path) -> Path:
-    source = ROOT / name
+    source = PLUGIN_ROOT / name
     manifest = build_manifest(source / "manifest.json", f"nooken.{name}")
     version = manifest["version"]
 
     # Use the tracked source list so machine-local files cannot enter a release.
     paths = subprocess.check_output(
-        ["git", "ls-files", "-z", "--", f"{name}/"], cwd=ROOT, text=True,
+        ["git", "ls-files", "-z", "--", source.relative_to(ROOT).as_posix() + "/"], cwd=ROOT, text=True,
     ).rstrip("\0").split("\0")
     entries = [ROOT / path for path in paths if path]
     required = (source / "manifest.json", source / "godot/plugin.gd")

@@ -19,7 +19,7 @@ The painted meshes are triangulated. Keep split vertices at UV seams. The `Islan
 | 6 | Weave | 14 | Biscuit crumb |
 | 7 | Window | 15 | Peppermint |
 
-V stores a phase for lamps and particles or a continuous stripe coordinate for peppermint. Keep coincident particles with different phases separate. Negative V values select joints in [the shared motion shader](../../christmas/godot/motion.gdshaderinc).
+V stores a phase for lamps and particles or a continuous stripe coordinate for peppermint. Keep coincident particles with different phases separate. Negative V values select joints in [the shared motion shader](../../plugins/christmas/godot/motion.gdshaderinc).
 
 | V | Part | V | Part |
 |---|---|---|---|
@@ -31,7 +31,7 @@ V stores a phase for lamps and particles or a continuous stripe coordinate for p
 
 `Surface normal` stores the weighted Z-up normals at full precision. Update these unit vectors when reshaping a surface, or remove the attribute to export Blender vertex normals. Clear custom split normals first if you want Blender to recalculate the shading. Check that each corner faces out of its triangle. The `Panel` attribute is a selection aid.
 
-For `snow_globe_glass`, edit the cage and keep the subdivision modifier. Its `Glass halves` UV map uses conventional coordinates. [The kit](../../christmas/godot/kit.gd) mounts the glass 0.308 m above the base and sets the transparent material.
+For `snow_globe_glass`, edit the cage and keep the subdivision modifier. Its `Glass halves` UV map uses conventional coordinates. [The kit](../../plugins/christmas/godot/kit.gd) mounts the glass 0.308 m above the base and sets the transparent material.
 
 ## Export
 

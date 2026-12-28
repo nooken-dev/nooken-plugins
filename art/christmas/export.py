@@ -11,7 +11,7 @@ import numpy as np
 
 
 HERE = Path(__file__).resolve().parent
-DEST = HERE.parents[1] / "christmas/godot/meshes"
+DEST = HERE.parents[1] / "plugins/christmas/godot/meshes"
 
 
 def array(items, key, width, dtype="<f4"):
