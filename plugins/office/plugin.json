@@ -1,9 +1,9 @@
 {
   "id": "nooken.office",
   "name": "Office",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "api": 1,
-  "min_game_version": "1.8.0",
+  "min_game_version": "0.1.0-beta",
   "description": "Explore a furnished waterfront workplace with two editable floors, working elevators, and an Office collection in Builder.",
   "category": "places",
   "locations": ["locations/office.json"]

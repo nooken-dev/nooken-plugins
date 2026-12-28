@@ -4,13 +4,13 @@ Meet Hermes on the island, see when she's thinking or using a tool, and open the
 
 ![Hermes beside the player on the island](media/readme/hermes-island.webp)
 
-[Plugin page](https://plugins.nooken.dev/plugin/?slug=hermes) · [Watch the island demo and dashboard launch](media/hermes-demo.mp4) · [UI guide](https://github.com/nooken-dev/nooken-plugins/releases/download/hermes-v1.4.0/guide.html#guide-hermes)
+[Plugin page](https://plugins.nooken.dev/plugin/?slug=hermes) · [Watch the island demo and dashboard launch](media/hermes-demo.mp4) · [UI guide](https://github.com/nooken-dev/nooken-plugins/releases/download/hermes-v1.4.1/guide.html#guide-hermes)
 
 ## Install
 
-1. Use Nooken **1.7.1** or later on Linux or in the Nooken WSL distribution. Download [hermes.zip](https://github.com/nooken-dev/nooken-plugins/releases/download/hermes-v1.4.0/hermes.zip) and choose **Install from ZIP** in **Settings → Integrations → Plugins**.
+1. Use Nooken **0.1.0-beta** or later on Linux or in the Nooken WSL distribution. Download [hermes.zip](https://github.com/nooken-dev/nooken-plugins/releases/download/hermes-v1.4.1/hermes.zip) and choose **Install from ZIP** in **Settings → Integrations → Plugins**.
 2. Open **Hermes Agent → Review dependency setup**. On Ubuntu, **Open Ubuntu installer** opens APT to review the archive packages. Use **Open setup instructions** to review the [official Nous Research installer](https://hermes-agent.nousresearch.com/). If you need it, **Copy setup command** puts the exact command on your clipboard so you can run it in a terminal in the same environment as Nooken.
-3. Enable Hermes Agent after reviewing its access. Download and extract the [Hermes companion](https://github.com/nooken-dev/nooken-plugins/releases/download/hermes-v1.4.0/hermes-observer.zip). In the extracted folder, install the observer in the Hermes profile and launch the companion.
+3. Enable Hermes Agent after reviewing its access. Download and extract the [Hermes companion](https://github.com/nooken-dev/nooken-plugins/releases/download/hermes-v1.4.1/hermes-observer.zip). In the extracted folder, install the observer in the Hermes profile and launch the companion.
 
 ~~~sh
 profile="${HERMES_HOME:-$HOME/.hermes}"

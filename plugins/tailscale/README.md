@@ -10,7 +10,7 @@ A network widget should answer two questions at a glance. Am I connected? Is the
 
 ## Get started
 
-1. Use **Nooken 1.8.1 or later** with the Tailscale extension included. Install Tailscale on the computer running Nooken and sign in with the Tailscale app.
+1. Use **Nooken 0.1.0-beta or later** with the Tailscale extension included. Install Tailscale on the computer running Nooken and sign in with the Tailscale app.
 2. Open **Settings → Integrations → Plugins → Tailscale** and choose **Enable**. In a managed Linux or WSL player, `nooken plugin install tailscale` opens the catalog entry for review.
 3. Select the widget to open **Devices**. You can also open Tailscale from the game’s Devices screen when the widget is hidden.
 

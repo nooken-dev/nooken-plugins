@@ -33,7 +33,7 @@ dependencies = [
 
 [[package]]
 name = "nooken-christmas"
-version = "1.1.1"
+version = "1.1.2"
 dependencies = [
  "nooken",
 ]

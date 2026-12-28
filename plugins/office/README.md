@@ -4,13 +4,13 @@ Visit a waterfront workplace with two furnished floors. Use the workstations, ta
 
 ## Install and visit
 
-Office requires **Nooken 1.8.0** or later. Run this command in a Linux or WSL terminal.
+Office requires **Nooken 0.1.0-beta** or later. Run this command in a Linux or WSL terminal.
 
 ```sh
 nooken plugin install office
 ```
 
-You can also open **Settings → Integrations → Plugins → Install from ZIP…** and select [office.zip](https://github.com/nooken-dev/nooken-plugins/releases/download/office-v2.0.0/office.zip). Enable **Office**, then open **Travel** with **T** and choose **Office**. The package has no sensitive permissions.
+You can also open **Settings → Integrations → Plugins → Install from ZIP…** and select [office.zip](https://github.com/nooken-dev/nooken-plugins/releases/download/office-v2.0.1/office.zip). Enable **Office**, then open **Travel** with **T** and choose **Office**. The package has no sensitive permissions.
 
 ## Reception floor
 
