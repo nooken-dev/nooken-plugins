@@ -13,7 +13,7 @@ from package_source import PLUGINS as SOURCE_PLUGINS, package
 from plugin_versions import version_parts
 
 ROOT = Path(__file__).resolve().parents[1]
-SAMPLES = ("harbor-colors", "harbor-notes", "harbor-paint", "harbor-robot", "neutral-theme")
+SAMPLES = ("harbor-robot", "neutral-theme")
 ZIP_PLUGINS = (*SAMPLES, "hermes", "office")
 
 
