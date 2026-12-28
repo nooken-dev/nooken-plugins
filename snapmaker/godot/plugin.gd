@@ -16,7 +16,8 @@ func activate(app, manager) -> void:
     add_child(status)
     status.start(app)
     var widget := Widget.new()
-    manager.own(ID, widget.attach(app, status))
+    var module_path: String = manager.Optional.ROOT + "snapmaker/" + manager.Optional.definition("snapmaker").manifest.wasm
+    manager.own(ID, widget.attach(app, status, module_path))
     manager.add_hook(ID, &"hud_widget_visibility", widget.show_controls)
     manager.add_hook(ID, &"devices_header", _devices_header)
     add_child(miniatures)

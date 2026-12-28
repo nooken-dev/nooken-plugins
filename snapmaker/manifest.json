@@ -6,10 +6,11 @@
     "source_url": "https://github.com/milewski/nooken-snapmaker-u1-plugin"
   },
   "name": "Snapmaker U1",
-  "version": "1.0.5",
+  "version": "1.0.7",
   "build_api": 1,
-  "min_game_version": "1.6.2",
+  "min_game_version": "1.8.1",
   "description": "See live print status in the HUD and on linked printer props.",
   "permissions": ["local_network"],
+  "wasm": "status.wasm",
   "badge": "snapmaker_u1"
 }

@@ -4,6 +4,7 @@ const U := preload("res://ui/paint.gd")
 const Reading := preload("res://plugins/external/snapmaker/reading.gd")
 const Status := preload("res://plugins/external/snapmaker/status.gd")
 const Diagram := preload("res://plugins/external/snapmaker/printer_diagram.gd")
+const DetailGuest := preload("res://plugins/external/snapmaker/detail_guest.gd")
 const SURFACE := &"plugins.nooken.snapmaker.widget_surface"
 const EDGE := &"plugins.nooken.snapmaker.widget_edge"
 const INK := &"plugins.nooken.snapmaker.widget_ink"
@@ -20,6 +21,7 @@ var _card: Button
 var _body: VBoxContainer
 var _summary: VBoxContainer
 var _diagram := Diagram.new()
+var _detail_guest := DetailGuest.new()
 var _title: Label
 var _job_name: Label
 var _printer_name := ""
@@ -35,7 +37,7 @@ var _themed := false
 var _show_controls := true
 
 
-func attach(app, status: Status) -> Button:
+func attach(app, status: Status, module_path: String) -> Button:
     _app = app
     _status = status
     _card = app.ui.widgets.create_card("printer", "Printer", _open, _height_for)
@@ -67,6 +69,9 @@ func attach(app, status: Status) -> Button:
     _meter.name = "PrinterWidgetProgressBar"
     _extra = U.trim(U.txt(_summary, "", U.CAPTION, MUTED))
     _extra.name = "PrinterWidgetDetail"
+    add_child(_detail_guest)
+    _detail_guest.setup(module_path)
+    _detail_guest.changed.connect(_apply_guest_detail)
 
     _app.ui.widgets.presentation_changed.connect(_adapt)
     _app.applied_settings.connect(_motion)
@@ -132,7 +137,8 @@ func _refresh() -> void:
     _meter.visible = progress_visible
     _progress.visible = progress_visible
     _progress.text = s.percent() if progress_visible else ""
-    _extra.text = _detail(s)
+    var detail: Variant = _detail_guest.update(s)
+    _extra.text = detail if detail is String else _detail(s)
     _adapt()
 
     var lines := PackedStringArray([_printer_name, _state.text])
@@ -146,6 +152,12 @@ func _refresh() -> void:
     _card.accessibility_name = ", ".join(lines)
     lines.append("Open in Devices")
     _card.tooltip_text = "\n".join(lines)
+
+
+func _apply_guest_detail(text: String) -> void:
+    if _uid.is_empty(): return
+    _extra.text = text
+    _adapt()
 
 
 func _detail(s: Reading) -> String:
