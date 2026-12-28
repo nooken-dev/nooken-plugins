@@ -35,7 +35,10 @@ jobs:
           if-no-files-found: error
 
   publish:
-    if: github.repository == 'nooken-dev/nooken-plugins' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: >-
+      github.repository == 'nooken-dev/nooken-plugins' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     needs: build
     runs-on: ubuntu-24.04
     concurrency: official-plugin-releases
