@@ -1,9 +1,9 @@
 {
   "id": "nooken.christmas",
   "name": "Christmas in Nooken",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "build_api": 1,
-  "min_game_version": "1.7.2",
+  "min_game_version": "0.1.0-beta",
   "description": "Open Christmas in Builder for a winter village, holiday furniture and New Year fireworks. Placed pieces stay when disabled.",
   "permissions": [],
   "badge": "christmas"

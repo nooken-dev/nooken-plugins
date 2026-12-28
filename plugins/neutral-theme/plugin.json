@@ -1,9 +1,9 @@
 {
   "id": "milewski.neutral-ui",
   "name": "Neutral UI",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "api": 1,
-  "min_game_version": "1.6.3",
+  "min_game_version": "0.1.0-beta",
   "description": "A shadcn/ui-inspired interface with Geist, a neutral palette and clear control states in light and dark.",
   "host_theme": {
     "colors": {

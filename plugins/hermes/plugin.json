@@ -2,8 +2,8 @@
   "id": "nooken.hermes",
   "api": 1,
   "name": "Hermes Agent",
-  "version": "1.4.0",
-  "min_game_version": "1.7.1",
+  "version": "1.4.1",
+  "min_game_version": "0.1.0-beta",
   "description": "Meet Hermes on the island, follow her activity, and open the official Hermes Webapp.",
   "category": "agents",
   "icon": "media/hermes.png",
@@ -25,7 +25,7 @@
       "name": "Open Hermes dashboard"
     }
   ],
-  "package_url": "https://github.com/nooken-dev/nooken-plugins/releases/download/hermes-v1.4.0/hermes.zip",
+  "package_url": "https://github.com/nooken-dev/nooken-plugins/releases/download/hermes-v1.4.1/hermes.zip",
   "media": [
     {
       "type": "image",

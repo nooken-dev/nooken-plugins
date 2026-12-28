@@ -1,4 +1,4 @@
-Neutral UI 1.0.4 for Nooken 1.6.3 or later
+Neutral UI 1.0.5 for Nooken 0.1.0-beta or later
 
 Open Settings > Integrations > Plugins > Install from ZIP and select
 neutral-theme.zip. Open Neutral UI in the installed list and enable it.

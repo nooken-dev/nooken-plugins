@@ -10,7 +10,7 @@ import sys
 from zipfile import ZIP_DEFLATED, ZipFile
 
 from package_source import PLUGINS as SOURCE_PLUGINS, PLUGIN_ROOT, ROOT, package
-from plugin_versions import version_parts
+from plugin_versions import game_version_parts, version_parts
 
 ZIP_PLUGINS = ("hermes", "neutral-theme", "office")
 
@@ -71,6 +71,7 @@ def main() -> None:
         manifest = json.loads(manifest_file.read_text(encoding="utf-8"))
         version = manifest["version"]
         version_parts(version)
+        game_version_parts(manifest["min_game_version"])
         target = output / f"{slug}-v{version}"
         target.mkdir(parents=True, exist_ok=True)
         if is_source:
