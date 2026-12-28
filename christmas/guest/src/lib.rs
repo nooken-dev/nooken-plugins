@@ -1,6 +1,6 @@
 //! Builder contributions for Christmas in Nooken.
 
-use nooken_plugin_sdk::{
+use nooken::{
     BuilderCollection, BuilderLayout, BuilderPiece, Event, Input, NoContribution, Plugin, Reply,
     export_plugin,
 };

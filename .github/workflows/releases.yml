@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: nooken-dev/nooken
-          ref: f8090fa13a7a08aa96e2998bcefca602d100e561
+          ref: 4d6b2bad56115c792a1f39f331feef24bf3d6cb0
           sparse-checkout: sdk/rust
           path: game
           persist-credentials: false

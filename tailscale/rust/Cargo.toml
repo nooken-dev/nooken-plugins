@@ -9,7 +9,7 @@ publish = false
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-nooken-plugin-sdk = { git = "https://github.com/nooken-dev/plugin-sdk.git", rev = "9144a70dd79121ba2270d018fcad979440282a1f" }
+nooken = { path = "../../../sdk/rust" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 

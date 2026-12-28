@@ -1,4 +1,4 @@
-use nooken_plugin_sdk::location::{Environment, Floor, Furnishing, Location};
+use nooken::location::{Environment, Floor, Furnishing, Location};
 
 fn location() -> Location {
     Location {
