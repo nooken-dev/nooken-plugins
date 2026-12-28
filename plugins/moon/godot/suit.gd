@@ -1,6 +1,5 @@
 extends RefCounted
-## Clip a clear bubble and radio earpieces onto the head joint. The
-## player's chosen face, hair, hat and outfit remain the ones in the save.
+## Mount the fitted shell and front visor on the player head joint.
 const Models := preload("res://plugins/external/moon/models.gd")
 const Kit := preload("res://plugins/external/moon/kit.gd")
 static var _shell: ArrayMesh
@@ -19,7 +18,7 @@ static func helmet() -> MeshInstance3D:
     shell.mesh = _shell
     shell.material_override = Kit._paint(0)
     var dome := MeshInstance3D.new()
-    dome.position.y = .32
+    dome.name = "Visor"
     dome.mesh = _visor
     dome.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
     var glass := ShaderMaterial.new()
@@ -32,9 +31,8 @@ static func helmet() -> MeshInstance3D:
 static func _make_shell() -> void:
     _shell = Models.mesh(&"helmet_shell")
     _visor = Models.mesh(&"helmet_visor")
-    # Build the immutable shell hull once under the startup curtain.
-    # The support cage samples the glass silhouette without testing the
-    # entire visor when a player brushes past a wall.
-    _shell.set_meta(&"clearance_points",_shell.create_convex_shape(true,false).points)
-    var fit := Models.mesh(&"visor_fit")
-    _visor.set_meta(&"clearance_points",fit.surface_get_arrays(0)[Mesh.ARRAY_VERTEX])
+    # Sample the fitted shell and visor without testing every shaded vertex.
+    var shell_fit := Models.mesh(&"helmet_fit")
+    var visor_fit := Models.mesh(&"visor_fit")
+    _shell.set_meta(&"clearance_points", shell_fit.create_convex_shape(true).points)
+    _visor.set_meta(&"clearance_points", visor_fit.create_convex_shape(true).points)

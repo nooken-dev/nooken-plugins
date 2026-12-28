@@ -1,8 +1,8 @@
 extends RefCounted
 ## Local mesh origins are the hatch hinges, wheel hubs and bearing axes in
 ## assets/moon/LunarWorkshop.blend. The game positions each moving assembly.
-## The ground, effects and visor support come from Observatory.blend.
-const HORIZON := [&"regolith", &"firmament", &"conduit", &"tread", &"visor_fit"]
+## The ground, effects and helmet supports come from Observatory.blend.
+const HORIZON := [&"regolith", &"firmament", &"conduit", &"tread", &"visor_fit", &"helmet_fit"]
 const HATCH := Vector3(-.50, 1.84, 1.08)
 const AIRLOCK := Vector3(-.62, 1.22, 2.10)
 const ROVER_SEAT := Vector3(0.,1.23,-.79)
