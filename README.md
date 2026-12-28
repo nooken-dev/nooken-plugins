@@ -1,6 +1,5 @@
 <p align="center">
-  <a href="https://github.com/nooken-dev/nooken"><img src="docs/assets/nooken-logo.svg#gh-light-mode-only" width="144" height="144" alt="Nooken"></a>
-  <a href="https://github.com/nooken-dev/nooken"><img src="docs/assets/nooken-logo.svg#gh-dark-mode-only" width="144" height="144" alt="Nooken"></a>
+  <a href="https://github.com/nooken-dev/nooken"><img src="docs/assets/nooken-logo.svg" width="144" height="144" alt="Nooken"></a>
 </p>
 
 <h1 align="center">Nooken Plugins</h1>
