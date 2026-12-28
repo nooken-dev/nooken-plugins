@@ -9,12 +9,10 @@ import subprocess
 import sys
 from zipfile import ZIP_DEFLATED, ZipFile
 
-from package_source import PLUGINS as SOURCE_PLUGINS, package
+from package_source import PLUGINS as SOURCE_PLUGINS, PLUGIN_ROOT, ROOT, package
 from plugin_versions import version_parts
 
-ROOT = Path(__file__).resolve().parents[1]
-SAMPLES = ("harbor-colors", "harbor-notes", "harbor-paint", "harbor-robot", "neutral-theme")
-ZIP_PLUGINS = (*SAMPLES, "hermes", "office")
+ZIP_PLUGINS = ("hermes", "neutral-theme", "office")
 
 
 def hermes_guide(source: Path, target: Path, version: str) -> None:
@@ -34,7 +32,7 @@ def hermes_guide(source: Path, target: Path, version: str) -> None:
 
 def build_zip(slug: str, source: Path, target: Path, manifest: dict) -> None:
     archive = target / f"{slug}.zip"
-    if slug in SAMPLES:
+    if slug == "neutral-theme":
         shutil.copyfile(ROOT / "samples" / archive.name, archive)
         with ZipFile(archive) as sample:
             if json.loads(sample.read("plugin.json")) != manifest:
@@ -67,7 +65,7 @@ def main() -> None:
     output = args.output.resolve()
 
     for slug in (*SOURCE_PLUGINS, *ZIP_PLUGINS):
-        source = ROOT / slug
+        source = PLUGIN_ROOT / slug
         is_source = slug in SOURCE_PLUGINS
         manifest_file = source / ("manifest.json" if is_source else "plugin.json")
         manifest = json.loads(manifest_file.read_text(encoding="utf-8"))

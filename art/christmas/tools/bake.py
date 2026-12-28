@@ -11,7 +11,7 @@ sys.path[:0] = [str(here), str(game / "scripts/scenery")]
 
 import craft
 
-craft.out = root / "christmas/godot/meshes"
+craft.out = root / "plugins/christmas/godot/meshes"
 import keepsakes
 import parlour
 import village
