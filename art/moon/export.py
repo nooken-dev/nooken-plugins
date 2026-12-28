@@ -21,7 +21,7 @@ ASSEMBLIES = {
 }
 
 
-OBSERVATORY = {"regolith": "Survey", "firmament": None, "visor_fit": None,
+OBSERVATORY = {"regolith": "Survey", "firmament": None, "visor_fit": None, "helmet_fit": None,
                "tread": "Tread", "conduit": "Pulse"}
 SCENES = (
     ("LunarWorkshop.blend", "lunar.glb", ASSEMBLIES, "moon_rover_Craft"),
