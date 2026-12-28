@@ -9,7 +9,7 @@ publish = false
 crate-type = ["cdylib"]
 
 [dependencies]
-nooken-plugin-sdk = { path = "../../../sdk/rust", version = "0.3.0" }
+nooken = { path = "../../../sdk/rust", version = "0.3.0" }
 
 [profile.release]
 opt-level = 3

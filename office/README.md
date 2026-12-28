@@ -42,4 +42,4 @@ python3 build.py /tmp/office.zip
 - [Reception furnishings](src/reception.json)
 - [Studio furnishings](src/studio.json)
 - [Package manifest](plugin.json)
-- [Nooken Rust SDK](https://github.com/nooken-dev/plugin-sdk)
+- [Nooken Rust SDK](https://github.com/nooken-dev/nooken/tree/main/sdk/rust)

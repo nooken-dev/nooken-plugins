@@ -1,4 +1,4 @@
-use nooken_plugin_sdk::{
+use nooken::{
     Event, Input, NoContribution, Plugin, Reply, Visitor, VisitorState, contribution_ids,
     export_plugin,
 };
