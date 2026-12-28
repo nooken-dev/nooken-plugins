@@ -68,10 +68,10 @@ Hang the Holly wreath and Fairy lights on a wall. Use a table to display small d
 
 ## Build from source
 
-From the Nooken checkout on Linux or WSL, stage the Christmas extension and start the game.
+From the Nooken game checkout on Linux or WSL, set the path to this repository’s plugin sources and start the game.
 
 ```sh
-NOOKEN_PLUGIN_SOURCE="$PWD/plugins/plugins" NOOKEN_EXTERNAL_PLUGINS=christmas bash scripts/launch/linux.sh
+NOOKEN_PLUGIN_SOURCE=/path/to/nooken-plugins/plugins NOOKEN_EXTERNAL_PLUGINS=christmas bash scripts/launch/linux.sh
 ```
 
 The [Rust SDK guest](guest/) supplies the layout recipes and search terms at activation. The [Godot adapter](godot/) uses Nooken’s Builder, scenes and shaders to place and render them.
