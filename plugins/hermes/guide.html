@@ -12,17 +12,20 @@
 </style>
 <main id="guide-hermes">
   <h1>Hermes Agent for Nooken</h1>
-  <p>Requires Nooken 1.7.1 or later and the Hermes companion running on Linux or in Nooken WSL.</p>
-  <p><a href="https://plugins.nooken.dev/plugin/?slug=hermes">Catalog and setup instructions</a></p>
-  <h2>Install and enable</h2>
-  <p>In Settings, choose Integrations, Plugins, then Install from ZIP. Select <a href="hermes.zip">hermes.zip</a>, review the loopback service URLs and enable Hermes Agent.</p>
-  <p>If Hermes is missing, open <strong>Review dependency setup</strong>. The Ubuntu installer reviews the archive packages. The Nous Research instructions and copy button are available for the official Hermes installer. Follow the <a href="https://github.com/nooken-dev/nooken-plugins/tree/main/plugins/hermes">companion setup</a> after installing Hermes.</p>
+  <p>Use Nooken 0.1.0-beta or later on Linux or in Nooken’s WSL distribution on Windows.</p>
+  <h2>Set up Hermes</h2>
+  <ol>
+    <li>Go to <strong>Settings → Integrations → Plugins → Browse plugins</strong>. Search for <strong>Hermes Agent</strong>, open the listing, and select <strong>Install</strong>.</li>
+    <li>If you’re new to Hermes, follow <strong>Review dependency setup → Open setup instructions</strong> in the same Linux or WSL environment as Nooken.</li>
+    <li>Follow the <a href="https://github.com/nooken-dev/nooken-plugins/blob/main/plugins/hermes/docs/setup.md#connect-the-companion">companion setup</a>. Leave the companion running, then turn on <strong>Enable plugin</strong>.</li>
+  </ol>
+  <p>For a manual install, download <a href="hermes.zip">hermes.zip</a> and choose <strong>Install from ZIP</strong> in Nooken’s plugin settings.</p>
   <figure>
-    <img src="media/hermes-setup.webp" alt="Hermes dependency review showing the Ubuntu packages, publisher instructions, and copy button">
-    <figcaption>The dependency review gives APT and the official publisher separate setup actions.</figcaption>
+    <img src="media/hermes-setup.webp" width="1600" height="900" alt="Hermes Agent’s dependency setup in Nooken">
+    <figcaption>Open setup instructions to see the Nous Research guide.</figcaption>
   </figure>
-  <h2>Meet Hermes</h2>
-  <p>Click Hermes or press <kbd>E</kbd> nearby to open the Webapp. The same action is available from the Run button in the plugin settings. When the companion reports an approval request, Hermes approaches for attention. If the companion stops, the island HUD tells you the plugin is waiting for it.</p>
+  <h2>Open the Hermes Webapp</h2>
+  <p>Click Hermes or press <kbd>E</kbd> nearby to open the Webapp. You can also run <strong>Open Hermes dashboard</strong> from the plugin settings. When Hermes approaches for attention, open the Webapp to see what she needs.</p>
   <figure>
     <video controls playsinline preload="none" poster="media/hermes-working.webp" src="media/hermes-demo.mp4" aria-label="Hermes activity and the Webapp launch in Nooken"></video>
     <figcaption>Enabling Hermes, simulated island activity, and the official Webapp opening in Chrome after a click.</figcaption>

@@ -20,7 +20,7 @@ In Nooken, open **Settings → Integrations → Plugins → Browse plugins**. On
 
 ### Hermes Agent
 
-[![Hermes beside the player on the island](plugins/hermes/media/readme/hermes-island.webp)](plugins/hermes/)
+[![Hermes beside the player on the island](plugins/hermes/media/hermes-island.webp)](plugins/hermes/)
 
 See what Hermes is working on and open its dashboard from the island. [Setup guide](plugins/hermes/) · [Video demo](plugins/hermes/media/hermes-demo.mp4)
 
