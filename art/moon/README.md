@@ -22,7 +22,7 @@ Run the [Moon suite](https://github.com/nooken-dev/nooken/blob/main/tests/game/m
 
 ## Export
 
-Run these commands from the repository root. The first updates [lunar.glb](../../moon/godot/lunar.glb) and [horizon.glb](../../moon/godot/horizon.glb). The second compares both exports byte for byte without changing the game. The third checks mesh integrity across the repository.
+Run these commands from the plugin repository root. The first updates [lunar.glb](../../moon/godot/lunar.glb) and [horizon.glb](../../moon/godot/horizon.glb). The second compares both exports byte for byte.
 
 ```sh
 blender --background --factory-startup --disable-autoexec --threads 2 --python-exit-code 1 -P art/moon/export.py
