@@ -5,13 +5,13 @@
 
 #![deny(missing_docs)]
 
-use nooken_plugin_sdk::{Event, Input, NoContribution, Plugin, Reply, export_plugin};
+use nooken::{Event, Input, NoContribution, Plugin, Reply, export_plugin};
 use serde::Deserialize;
 
 /// Converts the host's connection state and peer counts into a HUD line.
 ///
 /// ```
-/// use nooken_plugin_sdk::{Event, Input, Plugin};
+/// use nooken::{Event, Input, Plugin};
 /// use nooken_tailscale::Tailscale;
 ///
 /// let response = Tailscale::on_event(Input {
@@ -25,7 +25,7 @@ use serde::Deserialize;
 /// This read-only guest has no commands for controlling the host.
 ///
 /// ```compile_fail,E0308
-/// use nooken_plugin_sdk::{Event, Input, Plugin};
+/// use nooken::{Event, Input, Plugin};
 /// use nooken_tailscale::Tailscale;
 ///
 /// Tailscale::on_event(Input { event: Event::Command("disconnect"), locale: None, metrics: None });

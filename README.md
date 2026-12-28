@@ -16,13 +16,13 @@ Install profile ZIPs from **Settings → Integrations → Plugins → Install fr
 
 ## Build and release
 
-Use Python 3.11+ and Rust 1.94+ with the `wasm32-unknown-unknown` target. In a Nooken checkout with the plugin repository at `plugins/`, run:
+Use Python 3.11+ and Rust 1.94+ with the `wasm32-unknown-unknown` target. Run these commands from this checkout.
 
 ```sh
-python3 -m unittest discover -s plugins/tests
-python3 plugins/scripts/build_releases.py target/plugin-releases
+python3 -m unittest discover -s tests
+python3 scripts/build_releases.py target/plugin-releases
 ```
 
-The Rust packages use the host SDK in the game checkout. CI builds against an explicit game revision in the release workflow. Rebuild the checked-in sample ZIPs in `samples/` when their contents change. Harbor Notes and Harbor Robot have their own packers. Neutral UI uses `scripts/package_interface_theme.py`. Harbor Colors and Harbor Paint contain the files from their source folders listed in the respective ZIPs.
+Cargo resolves the Rust SDK from crates.io using each plugin's lockfile. Rebuild the checked-in sample ZIPs in `samples/` when their contents change. Harbor Notes and Harbor Robot have their own packers. Neutral UI uses `scripts/package_interface_theme.py`. Harbor Colors and Harbor Paint contain the files from their source folders listed in the respective ZIPs. [Nooken SDK crate](https://crates.io/crates/nooken)
 
 Each release uses the plugin’s manifest version and a `<slug>-v<version>` tag. Bump the version when the package changes and set `min_game_version` to the first compatible game release. The workflow validates all packages on pull requests and publishes versions with new tags from `main`. Update the catalog’s metadata after the release is available.

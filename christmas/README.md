@@ -10,7 +10,7 @@ Build a winter village with 24 seasonal pieces and three ready-to-place layouts.
 2. Enable **Christmas in Nooken** under **Settings → Integrations → Plugins**.
 3. Open **Builder → Christmas** to choose an individual piece or place a layout.
 
-Christmas 1.1.0 is included in Nooken 1.7.2+ builds that ship the extension. Placed pieces stay on your island when you turn the collection off.
+Christmas is available in Nooken 1.7.2+ builds that include the extension. Placed pieces stay on your island when you turn the collection off.
 
 ## Start with a layout
 
@@ -76,12 +76,12 @@ NOOKEN_EXTERNAL_PLUGINS=christmas bash scripts/launch/linux.sh
 
 The [Rust SDK guest](guest/) supplies the layout recipes and search terms at activation. The [Godot adapter](godot/) uses Nooken’s Builder, scenes and shaders to place and render them.
 
-After editing the guest, build WebAssembly and copy it into the extension from the repository root.
+After editing the guest, build WebAssembly and copy it into the extension from the plugins checkout.
 
 ```sh
 rustup target add wasm32-unknown-unknown
-cargo build --locked --release --target wasm32-unknown-unknown --manifest-path plugins/christmas/guest/Cargo.toml
-cp plugins/christmas/guest/target/wasm32-unknown-unknown/release/nooken_christmas.wasm plugins/christmas/godot/builder.wasm
+cargo build --locked --release --target wasm32-unknown-unknown --manifest-path christmas/guest/Cargo.toml
+cp christmas/guest/target/wasm32-unknown-unknown/release/nooken_christmas.wasm christmas/godot/builder.wasm
 ```
 
 [Plugin guide](https://github.com/nooken-dev/nooken/blob/main/docs/Plugins.md) · [Builder and plugin controls](https://github.com/nooken-dev/nooken/blob/main/docs/ui-preview.html#guide-plugins) · [Nooken Rust SDK](https://github.com/nooken-dev/nooken/blob/main/sdk/rust/README.md)

@@ -15,13 +15,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          repository: nooken-dev/nooken
-          ref: f8090fa13a7a08aa96e2998bcefca602d100e561
-          sparse-checkout: sdk/rust
-          path: game
-          persist-credentials: false
-      - uses: actions/checkout@v4
-        with:
           path: game/plugins
           persist-credentials: false
       - uses: actions/setup-python@v5
@@ -32,7 +25,9 @@ jobs:
         run: |
           rustup toolchain install 1.94 --profile minimal --target wasm32-unknown-unknown
           export RUSTUP_TOOLCHAIN=1.94
-          cargo test --locked --manifest-path ../sdk/rust/Cargo.toml
+          cargo check --locked --target wasm32-unknown-unknown --manifest-path christmas/guest/Cargo.toml
+          cargo check --locked --target wasm32-unknown-unknown --manifest-path tailscale/rust/Cargo.toml
+          cargo test --locked --manifest-path tailscale/rust/Cargo.toml
           python -m unittest discover -s tests
           python scripts/build_releases.py "$RUNNER_TEMP/releases"
       - uses: actions/upload-artifact@v4
