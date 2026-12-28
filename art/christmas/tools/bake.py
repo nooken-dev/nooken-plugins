@@ -1,31 +1,34 @@
 """Bake the Christmas collection with Blender in background mode."""
 
-import json
 import sys
 from pathlib import Path
 
 here = Path(__file__).resolve().parent
+root = here.parents[2]
+game = root.parent
 sys.dont_write_bytecode = True
-sys.path[:0] = [str(here), str(here.parent / "scenery")]
+sys.path[:0] = [str(here), str(game / "scripts/scenery")]
 
 import craft
 
-root = here.parents[2]
 craft.out = root / "christmas/godot/meshes"
-craft.out.mkdir(parents=True, exist_ok=True)
-catalog = json.loads((root / "platform/bridge/catalog.json").read_text())
-models = [key for key, spec in catalog.items() if spec["section"] == "Christmas"]
+import keepsakes
+import parlour
+import village
+
+recipes = (village, parlour, keepsakes)
+models = {
+    master.stem: recipe
+    for master in sorted(here.parent.glob("*.blend"))
+    for module in recipes
+    if callable(recipe := getattr(module, master.stem, None))
+}
 selected = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 if selected == ["--list"]:
     print(" ".join(models))
 else:
-    import village
-    import parlour
-    import keepsakes
-
     for key in selected or models:
         if key not in models:
             raise ValueError(key)
         craft.reset(key)
-        next(getattr(m, key) for m in (village, parlour, keepsakes) if hasattr(m, key))()
-        craft.bake(key, 12, min(.19, catalog[key]["size"][0] * .15), .47)
+        models[key]()
