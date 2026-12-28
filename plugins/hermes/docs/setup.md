@@ -4,7 +4,7 @@
 
 The companion shares Hermes activity and opens the Hermes Webapp when requested. Install it in the same Linux or WSL environment as Hermes and Nooken.
 
-1. Download and extract [hermes-observer.zip](https://github.com/nooken-dev/nooken-plugins/releases/download/hermes-v1.4.1/hermes-observer.zip).
+1. Download and extract [hermes-observer.zip](https://github.com/nooken-dev/nooken-plugins/releases/download/hermes-v1.5.0/hermes-observer.zip).
 2. Open a terminal in the extracted folder and run the following commands. Use the same `HERMES_HOME` as your Hermes gateway if it uses a custom profile.
 
    ```sh
