@@ -36,6 +36,10 @@ Give Nooken a neutral palette, Geist typography, and clearer control states. [Se
 
 Visit a waterfront workplace with two furnished floors. [Setup guide and screenshots](plugins/office/)
 
+## System plugins
+
+[Island Tutorial](plugins/tutorial/) is a native package that ships alongside Nooken. Its release archive updates the first-run and replay lessons independently of the game.
+
 ## Build-time extensions
 
 Select these extensions when building Nooken. Set `NOOKEN_PLUGIN_SOURCE` to the `plugins/` directory inside this repository, or extract the versioned source ZIPs and point it to their parent directory. See the [game plugin guide](https://github.com/nooken-dev/nooken/blob/main/docs/Plugins.md).

@@ -10,6 +10,7 @@ import sys
 from zipfile import ZIP_DEFLATED, ZipFile
 
 from package_source import PLUGINS as SOURCE_PLUGINS, PLUGIN_ROOT, ROOT, package
+from package_tutorial import package_tutorial
 from plugin_versions import game_version_parts, version_parts
 
 ZIP_PLUGINS = ("hermes", "neutral-theme", "office")
@@ -63,6 +64,15 @@ def main() -> None:
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
     output = args.output.resolve()
+
+    tutorial = PLUGIN_ROOT / "tutorial"
+    manifest = json.loads((tutorial / "manifest.json").read_text(encoding="utf-8"))
+    version_parts(manifest["version"])
+    game_version_parts(manifest["min_game_version"])
+    target = output / f"tutorial-v{manifest['version']}"
+    package_tutorial(target)
+    shutil.copyfile(tutorial / "guide.html", target / "guide.html")
+    print(target.name)
 
     for slug in (*SOURCE_PLUGINS, *ZIP_PLUGINS):
         source = PLUGIN_ROOT / slug
