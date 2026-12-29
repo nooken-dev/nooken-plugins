@@ -42,7 +42,7 @@ Visit a waterfront workplace with two furnished floors. [Setup guide and screens
 
 ## Build-time extensions
 
-Select these extensions when building Nooken. Set `NOOKEN_PLUGIN_SOURCE` to the `plugins/` directory inside this repository, or extract the versioned source ZIPs and point it to their parent directory. See the [game plugin guide](https://github.com/nooken-dev/nooken/blob/main/docs/Plugins.md).
+Select these extensions when building Nooken. Set `NOOKEN_PLUGIN_SOURCE` to the `plugins/` directory inside this repository, or extract the versioned source ZIPs and point it to their parent directory. See the [game plugin guide](https://nooken.dev/guides/plugins/).
 
 ### Christmas in Nooken
 
@@ -61,10 +61,6 @@ Fly to the Moon, furnish a habitat, and drive a rover across the far side. [Setu
 [![Nooken’s Tailscale Devices panel showing the Boathouse peer](plugins/tailscale/media/readme/devices.webp)](plugins/tailscale/)
 
 Check your tailnet, copy device addresses, and send files from Nooken. [Setup guide and screenshots](plugins/tailscale/)
-
-## Community plugins
-
-[Snapmaker U1](https://github.com/milewski/nooken-snapmaker-u1-plugin) shows printer progress in Nooken. Its repository has an [in-game screenshot](https://github.com/milewski/nooken-snapmaker-u1-plugin/blob/main/docs/media/snapmaker-u1-in-game.webp) and setup instructions.
 
 ## Build and release
 
