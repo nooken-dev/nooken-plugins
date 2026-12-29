@@ -1,0 +1,8 @@
+{
+  "id": "nooken.tutorial",
+  "name": "Island Tutorial",
+  "description": "Practice walking, building and using apps before opening your first island.",
+  "version": "1.0.0",
+  "min_game_version": "0.2.0-beta",
+  "tutorial_api": 1
+}

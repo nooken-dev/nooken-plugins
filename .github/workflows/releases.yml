@@ -65,6 +65,9 @@ jobs:
             if [[ "$slug" == hermes ]]; then
               notes="$notes Download [the UI guide](https://github.com/$GH_REPO/releases/download/$tag/guide.html#guide-hermes) and open it offline."
             fi
+            if [[ "$slug" == tutorial ]]; then
+              notes="$notes Download [the tutorial UI guide](https://github.com/$GH_REPO/releases/download/$tag/guide.html#guide-tutorial) and open it offline."
+            fi
             gh release create "$tag" "$directory"/* --target "$GITHUB_SHA" --latest=false \
               --title "$tag" --notes "$notes"
           done
