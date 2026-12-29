@@ -32,7 +32,7 @@ Drag the right edge of the widget column. At the narrowest width, the status dot
 
 Search by device name, DNS name or address. Use the arrow keys and Enter to select a row. Copy a hostname or IP, choose **Send files** for an eligible Taildrop destination, or open **Connect** for SSH options. **Transfers** can receive files into a folder you choose. **Settings** changes preferences on this computer, subject to your client and account permissions.
 
-The screenshots use sample devices in a running copy of Nooken. Try the [offline UI guide](https://github.com/nooken-dev/nooken/blob/main/docs/ui-preview.html#guide-plugins) with sample data.
+The screenshots use sample devices in a running copy of Nooken.
 
 ## Access and troubleshooting
 

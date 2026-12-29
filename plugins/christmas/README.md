@@ -84,4 +84,4 @@ cargo build --locked --release --target wasm32-unknown-unknown --manifest-path p
 cp plugins/christmas/guest/target/wasm32-unknown-unknown/release/nooken_christmas.wasm plugins/christmas/godot/builder.wasm
 ```
 
-[Plugin guide](https://github.com/nooken-dev/nooken/blob/main/docs/Plugins.md) · [Builder and plugin controls](https://github.com/nooken-dev/nooken/blob/main/docs/ui-preview.html#guide-plugins) · [Nooken Rust SDK](https://crates.io/crates/nooken)
+[Plugin guide](https://nooken.dev/guides/plugins/) · [Nooken Rust SDK](https://crates.io/crates/nooken)

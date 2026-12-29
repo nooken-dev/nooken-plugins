@@ -1,6 +1,6 @@
 # Moon
 
-Choose **Moon** in the dock or Travel. The [island guide](https://github.com/nooken-dev/nooken/blob/main/docs/IslandGuide.md#fly-to-the-moon) covers building, travel and the habitat.
+Choose **Moon** in the dock or Travel to visit the lunar habitat.
 
 ![A lunar landing on the cratered Moon](docs/media/readme/moon-landing.webp)
 
@@ -16,6 +16,6 @@ Each comet emits grains along its curved path. The GPU uses their birth times to
 
 The surface uses metres of longitude at the equator and metres along a meridian. Its circumference is 120 m. The build belt keeps houses away from the polar singularities and leaves a clear crossing at the map boundary. The paint shader and camera use the same elevation function. Materials and the illustrated sky are continuous across the join.
 
-Click a Lunar rover or press **E** to board. Use the movement keys to drive around the Moon and **E** or **Esc** to park. The wheels follow the terrain and basalt beyond the marked build belt. Try the interaction in the [offline Moon guide](https://github.com/nooken-dev/nooken/blob/main/docs/ui-preview.html#guide-hud).
+Click a Lunar rover or press **E** to board. Use the movement keys to drive around the Moon and **E** or **Esc** to park. The wheels follow the terrain and basalt beyond the marked build belt.
 
 Run [Moon QA](https://github.com/nooken-dev/nooken/blob/main/tests/README.md) with an isolated profile. `res://qa/miniatures.gd` accepts `-- --moon` for the Builder atlas.
