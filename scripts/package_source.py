@@ -11,7 +11,7 @@ from plugin_versions import build_manifest
 
 ROOT = Path(__file__).resolve().parents[1]
 PLUGIN_ROOT = ROOT / "plugins"
-PLUGINS = ("christmas", "moon", "tailscale")
+PLUGINS = ("christmas", "tailscale")
 
 
 def package(name: str, output: Path) -> Path:

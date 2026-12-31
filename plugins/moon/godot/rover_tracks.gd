@@ -1,6 +1,6 @@
 extends MultiMeshInstance3D
 ## Tread impressions share one draw and remain in the globe's frame.
-const Models := preload("res://plugins/external/moon/models.gd")
+const Models := preload("res://plugins/native/moon/models.gd")
 const SPACING := .24
 const LIFETIME := 24.
 const CAPACITY := 2048
@@ -22,7 +22,7 @@ func _init(radius: float) -> void:
     multimesh = batch
     cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
     var paint := ShaderMaterial.new()
-    paint.shader = preload("res://plugins/external/moon/rover_tracks.gdshader")
+    paint.shader = preload("res://plugins/native/moon/rover_tracks.gdshader")
     paint.set_shader_parameter("lifetime",LIFETIME)
     paint.set_shader_parameter("radius",radius)
     paint.render_priority = -1

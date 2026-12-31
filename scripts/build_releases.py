@@ -13,7 +13,7 @@ from package_source import PLUGINS as SOURCE_PLUGINS, PLUGIN_ROOT, ROOT, package
 from package_tutorial import package_tutorial
 from plugin_versions import game_version_parts, version_parts
 
-ZIP_PLUGINS = ("hermes", "neutral-theme", "office")
+ZIP_PLUGINS = ("hermes", "moon", "neutral-theme", "office")
 
 
 def hermes_guide(source: Path, target: Path, version: str) -> None:
@@ -38,7 +38,7 @@ def build_zip(slug: str, source: Path, target: Path, manifest: dict) -> None:
         with ZipFile(archive) as sample:
             if json.loads(sample.read("plugin.json")) != manifest:
                 raise ValueError(f"{archive.name} must be rebuilt with its current source manifest")
-    elif slug == "office":
+    elif slug in ("moon", "office"):
         subprocess.run([sys.executable, source / "build.py", archive], check=True)
     else:
         subprocess.run([sys.executable, source / "build.py", "--output", archive], check=True)

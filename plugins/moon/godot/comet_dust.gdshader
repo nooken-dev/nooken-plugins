@@ -1,6 +1,6 @@
 shader_type spatial;
 render_mode unshaded, blend_add, fog_disabled, cull_disabled, depth_draw_never, shadows_disabled;
-#include "res://plugins/external/moon/comet.gdshaderinc"
+#include "res://plugins/native/moon/comet.gdshaderinc"
 
 uniform mat3 comet_axes = mat3(1.);
 uniform vec4 passage = vec4(1.,3.,1.,0.); // projection, seconds, visibility, hue

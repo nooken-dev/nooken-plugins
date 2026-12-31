@@ -2,9 +2,9 @@ extends Node3D
 ## The real player climbs through the hatch. Only the visual pose moves,
 ## so an autosave during ignition retains a valid place to stand.
 signal finished
-const Kit := preload("res://plugins/external/moon/kit.gd")
-const Engines := preload("res://plugins/external/moon/engines.gd")
-const Heavens := preload("res://plugins/external/moon/heavens.gd")
+const Kit := preload("res://plugins/native/moon/kit.gd")
+const Engines := preload("res://plugins/native/moon/engines.gd")
+const Heavens := preload("res://plugins/native/moon/heavens.gd")
 const TRANSFER := 1.17
 const DURATION := 2.52
 const SKY_REVEAL := .78
@@ -78,9 +78,9 @@ static func backdrop() -> MeshInstance3D:
     stars.mesh = QuadMesh.new()
     stars.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
     var paint := ShaderMaterial.new()
-    paint.shader = preload("res://plugins/external/moon/transit.gdshader")
+    paint.shader = preload("res://plugins/native/moon/transit.gdshader")
     paint.set_shader_parameter("field",noise_field())
-    paint.set_shader_parameter("land",preload("res://plugins/external/moon/earth.svg"))
+    paint.set_shader_parameter("land",Kit.Models.texture("earth.svg"))
     paint.render_priority = -64
     stars.material_override = paint
     return stars

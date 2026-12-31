@@ -1,0 +1,73 @@
+{
+  "id": "nooken.moon",
+  "name": "Moon",
+  "version": "1.2.0",
+  "api": 1,
+  "native_api": 1,
+  "min_game_version": "0.2.3-beta",
+  "description": "Fly to a tiny moon, furnish a lunar habitat and explore the far side.",
+  "permissions": [],
+  "icon": "icon.png",
+  "colors": {
+    "light": {
+      "ribbon": "#596270",
+      "edge": "#363f4d"
+    },
+    "dark": {
+      "ribbon": "#515a69",
+      "edge": "#303745"
+    }
+  },
+  "translations": {
+    "pt_BR": {
+      "%s or arrow keys": "%s ou teclas de seta",
+      "An existing item already uses this lunar building ID.": "Um item existente já usa essa identificação de construção lunar.",
+      "Arrow keys": "Teclas de seta",
+      "Build on the Moon": "Construir na Lua",
+      "Cargo crate": "Caixa de carga",
+      "Couldn’t park the rover.": "Não foi possível estacionar o veículo lunar.",
+      "Couldn’t prepare the landing site. ": "Não pude preparar o local de pouso. ",
+      "Expedition flag": "Bandeira da expedição",
+      "Fly to a tiny moon, furnish a lunar habitat and explore the far side.": "Voe para uma pequena lua, forneça um habitat lunar e explore o outro lado.",
+      "Landing beacon": "Sinalizador de aterragem",
+      "Landing site": "Local de aterrissagem",
+      "Lunar habitat": "Habitat lunar",
+      "Lunar rover": "Rover lunar.",
+      "Moon": "Lua",
+      "Moon base": "Base lunar",
+      "Orchard dome": "Dome de pomar",
+      "Return to landing site": "Voltar ao local de pouso",
+      "Solar array": "Array solar",
+      "Tracking dish": "Prato de rastreamento",
+      "Drive Lunar rover": "Dirigir o veículo lunar",
+      "Get off rover": "Sair do veículo lunar",
+      "Drive with %s. Esc to get off.": "Dirija com %s. Pressione Esc para sair.",
+      "Walk or drive around the Moon, or orbit the camera to find Earth. Build within the marked belt around the equator.": "Explore a Lua a pé ou de veículo. Gire a câmera para encontrar a Terra. Construa na faixa demarcada ao redor do equador."
+    },
+    "zh_CN": {
+      "%s or arrow keys": "%s 或方向键",
+      "An existing item already uses this lunar building ID.": "已有的物品已经使用此月球建筑 ID。",
+      "Arrow keys": "方向键",
+      "Build on the Moon": "以月亮为起点",
+      "Cargo crate": "货箱",
+      "Couldn’t park the rover.": "无法停放月球车。",
+      "Couldn’t prepare the landing site. ": "无法准备着陆场。 ",
+      "Expedition flag": "远征旗",
+      "Fly to a tiny moon, furnish a lunar habitat and explore the far side.": "飞到小月亮上提供月球栖息地探索远方",
+      "Landing beacon": "着陆信标",
+      "Landing site": "着陆点",
+      "Lunar habitat": "月球生境",
+      "Lunar rover": "月球漫游者",
+      "Moon": "月球",
+      "Moon base": "月球基地",
+      "Orchard dome": "果园穹顶",
+      "Return to landing site": "返回着陆场",
+      "Solar array": "太阳阵列",
+      "Tracking dish": "跟踪天线",
+      "Drive Lunar rover": "驾驶月球车",
+      "Get off rover": "离开月球车",
+      "Drive with %s. Esc to get off.": "使用 %s 驾驶。按 Esc 下车。",
+      "Walk or drive around the Moon, or orbit the camera to find Earth. Build within the marked belt around the equator.": "在月球上步行或驾驶，也可以旋转镜头寻找地球。在赤道附近标出的区域内建造。"
+    }
+  }
+}

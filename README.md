@@ -30,6 +30,12 @@ See what Hermes is working on and open its dashboard from the island. [Setup gui
 
 Give Nooken a neutral palette, Geist typography, and clearer control states. [Setup guide](plugins/neutral-theme/) · [Download ZIP](https://github.com/nooken-dev/nooken-plugins/releases/download/neutral-theme-v1.0.4/neutral-theme.zip)
 
+### Moon
+
+[![The Moon and its lunar landscape in Nooken](plugins/moon/docs/media/readme/moon-landing.webp)](plugins/moon/)
+
+Fly to the Moon, furnish a habitat, and drive a rover across the far side. [Setup guide and screenshots](plugins/moon/)
+
 ### Office
 
 [![Office reception and lobby compass](plugins/office/docs/media/readme/office-lobby.webp)](plugins/office/)
@@ -49,12 +55,6 @@ Select these extensions when building Nooken. Set `NOOKEN_PLUGIN_SOURCE` to the 
 [![A decorated spruce between two snowy cottages](plugins/christmas/docs/media/readme/poster.webp)](plugins/christmas/)
 
 Build a winter village with seasonal furniture, decorations, and fireworks. [Setup guide and gallery](plugins/christmas/)
-
-### Moon
-
-[![The Moon and its lunar landscape in Nooken](plugins/moon/docs/media/readme/moon-landing.webp)](plugins/moon/)
-
-Fly to the Moon, furnish a habitat, and drive a rover across the far side. [Setup guide and screenshots](plugins/moon/)
 
 ### Tailscale
 

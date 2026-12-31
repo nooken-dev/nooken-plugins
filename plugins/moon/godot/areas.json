@@ -3,6 +3,7 @@
     "location": "moon",
     "name": "Moon",
     "size": [61, 31],
-    "build": [59, 14]
+    "build": [59, 14],
+    "circumference": 120
   }
 }

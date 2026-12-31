@@ -19,6 +19,7 @@
     "size": [3, 3, 2.8]
   },
   "moon_rover": {
+    "vehicle": true,
     "plugin": "nooken.moon",
     "locations": ["moon"],
     "name": "Lunar rover",

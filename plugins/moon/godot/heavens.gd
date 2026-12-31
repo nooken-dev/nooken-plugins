@@ -1,10 +1,9 @@
 extends RefCounted
-const SPACE := preload("res://plugins/external/moon/space.gdshader")
-const Motes := preload("res://plugins/external/moon/motes.gd")
-const DUST := preload("res://plugins/external/moon/comet_dust.gdshader")
-const LAND := preload("res://plugins/external/moon/earth.svg")
+const SPACE := preload("res://plugins/native/moon/space.gdshader")
+const Motes := preload("res://plugins/native/moon/motes.gd")
+const DUST := preload("res://plugins/native/moon/comet_dust.gdshader")
 const EARTH := Vector3(.315,.124,-1.)
-const Models := preload("res://plugins/external/moon/models.gd")
+const Models := preload("res://plugins/native/moon/models.gd")
 static var _sequence := 0
 
 # The view selects a patch of sky only when a pass starts. After that
@@ -56,7 +55,7 @@ static func material() -> ShaderMaterial:
     var sky := ShaderMaterial.new()
     sky.shader = SPACE
     sky.set_shader_parameter("strokes",preload("res://world/scenery/strokes.res"))
-    sky.set_shader_parameter("land",LAND)
+    sky.set_shader_parameter("land",Models.texture("earth.svg"))
     return sky
 
 
