@@ -32,9 +32,9 @@ Give Nooken a neutral palette, Geist typography, and clearer control states. [Se
 
 ### Moon
 
-[![The Moon and its lunar landscape in Nooken](plugins/moon/docs/media/readme/moon-landing.webp)](plugins/moon/)
+[![Moon for Nooken](plugins/moon/docs/media/catalog/moon-poster.webp)](plugins/moon/)
 
-Fly to the Moon, furnish a habitat, and drive a rover across the far side. [Setup guide and screenshots](plugins/moon/)
+Build a base on the Moon and drive a six-wheel rover all the way around it. [Your first trip and screenshots](plugins/moon/)
 
 ### Office
 
