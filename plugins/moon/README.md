@@ -1,6 +1,6 @@
 # Moon
 
-In Nooken 0.2.3-beta or later, open **Settings ? Integrations ? Plugins ? Browse plugins**, search for **Moon**, then select **Install** and **Enable**. You can also download [moon.zip](https://github.com/nooken-dev/nooken-plugins/releases/download/moon-v1.2.0/moon.zip) and choose **Install from ZIP**. Visit a Moon base from Travel or the dock.
+In Nooken 0.2.3-beta or later, open **Settings → Integrations → Plugins → Browse plugins**, search for **Moon**, then select **Install** and **Enable**. You can also download [moon.zip](https://github.com/nooken-dev/nooken-plugins/releases/download/moon-v1.2.0/moon.zip) and choose **Install from ZIP**. Visit a Moon base from Travel or the dock.
 
 ![A lunar landing on the cratered Moon](docs/media/readme/moon-landing.webp)
 
