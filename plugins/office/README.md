@@ -10,7 +10,7 @@ Office requires **Nooken 0.1.0-beta** or later. Run this command in a Linux or W
 nooken plugin install office
 ```
 
-You can also open **Settings → Integrations → Plugins → Install from ZIP…** and select [office.zip](https://github.com/nooken-dev/nooken-plugins/releases/download/office-v2.0.1/office.zip). Enable **Office**, then open **Travel** with **T** and choose **Office**. The package has no sensitive permissions.
+You can also open **Settings → Integrations → Plugins → Install from ZIP…** and select [office.zip](https://github.com/nooken-dev/nooken-plugins/releases/download/office-v2.0.2/office.zip). Enable **Office**, then open **Travel** with **T** and choose **Office**. The package has no sensitive permissions.
 
 ## Reception floor
 
