@@ -1,10 +1,10 @@
 extends RefCounted
 ## The driven pose keeps a clear footprint and a place to step off.
 ## The saved rover stays available until its new parking spot is committed.
-const Globe := preload("res://plugins/external/moon/globe.gd")
-const Kit := preload("res://plugins/external/moon/kit.gd")
-const Models := preload("res://plugins/external/moon/models.gd")
-const Tracks := preload("res://plugins/external/moon/rover_tracks.gd")
+const Globe := preload("res://plugins/native/moon/globe.gd")
+const Kit := preload("res://plugins/native/moon/kit.gd")
+const Models := preload("res://plugins/native/moon/models.gd")
+const Tracks := preload("res://plugins/native/moon/rover_tracks.gd")
 var id: String
 var at: Vector2
 var _app
@@ -75,7 +75,7 @@ func _try_pose(next: Vector2, yaw: float, distance: float, turn: float, dt: floa
     if _exit_side:
         sides.erase(_exit_side)
         sides.push_front(_exit_side)
-    var patch := {"put":[item],"drive_rover":id}
+    var patch := {"put":[item],"drive_vehicle":id}
     for side: Vector2 in sides:
         var step: Vector2 = (side*(_half+Vector2.ONE*(_stage.RADIUS+.16))).rotated(-heading)
         var exit := Globe.coordinates(Globe.step_frame(next,step).y)
@@ -136,7 +136,7 @@ func _seat(dt: float) -> void:
 
 func checkpoint() -> String:
     if not _current() or _pose == _app.db.objects[id]: return ""
-    var problem: String = _app.db.change({"put":[_pose],"drive_rover":id})
+    var problem: String = _app.db.change({"put":[_pose],"drive_vehicle":id})
     if problem.is_empty():
         _model = _stage.nodes[id]
         Kit.roll_rover(_model,_travelled,_turned)

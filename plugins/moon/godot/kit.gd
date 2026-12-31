@@ -1,6 +1,6 @@
 extends RefCounted
 ## Builder, the world and boarding all instance the same cabinet of parts.
-const Models := preload("res://plugins/external/moon/models.gd")
+const Models := preload("res://plugins/native/moon/models.gd")
 const Objects := preload("res://features/objects/kit.gd")
 const IDS := ["moon_habitat", "moon_greenhouse", "moon_rover", "moon_dish",
     "moon_solar", "moon_flag", "moon_crate", "moon_beacon"]
@@ -104,7 +104,7 @@ static func roll_rover(model: Node3D, travelled: float, turn: float) -> void:
 static func icon(kind: String, style := 0) -> Texture2D:
     var slot := IDS.find(kind)
     if slot < 0: return null
-    if not _atlas: _atlas = load("res://plugins/external/moon/miniatures.png")
+    if not _atlas: _atlas = Models.texture("miniatures.png")
     var side := float(_atlas.get_width()) / COLUMNS
     var image := AtlasTexture.new()
     image.atlas = _atlas

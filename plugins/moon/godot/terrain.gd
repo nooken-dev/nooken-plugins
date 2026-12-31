@@ -1,7 +1,7 @@
 extends RefCounted
 ## Artist-painted terrain and a single instanced field of basalt fragments.
-const Models := preload("res://plugins/external/moon/models.gd")
-const SURFACE := preload("res://plugins/external/moon/regolith.gdshader")
+const Models := preload("res://plugins/native/moon/models.gd")
+const SURFACE := preload("res://plugins/native/moon/regolith.gdshader")
 const ROCK_CELL := 2.
 static var _stones: MultiMesh
 static var _rock_cells: Dictionary[Vector3i, Array] = {}

@@ -21,7 +21,7 @@ func _init(wheel_dust := false) -> void:
     multimesh = batch
     cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
     var powder := ShaderMaterial.new()
-    powder.shader = preload("res://plugins/external/moon/dust.gdshader")
+    powder.shader = preload("res://plugins/native/moon/dust.gdshader")
     if wheel_dust: powder.set_shader_parameter("dust_tint",Vector3(.55,.62,.76))
     material_override = powder
 

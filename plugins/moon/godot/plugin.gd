@@ -4,13 +4,13 @@ const ID := "nooken.moon"
 const SPAWN := Vector2(0., 2.5)
 const U := preload("res://ui/paint.gd")
 const Items := preload("res://plugins/host/items.gd")
-const Kit := preload("res://plugins/external/moon/kit.gd")
-const Layout := preload("res://plugins/external/moon/layout.gd")
-const Globe := preload("res://plugins/external/moon/globe.gd")
-const Cabin := preload("res://plugins/external/moon/cabin.gd")
-const Launch := preload("res://plugins/external/moon/launch.gd")
-const Relay := preload("res://plugins/external/moon/relay.gd")
-const Rover := preload("res://plugins/external/moon/rover.gd")
+const Kit := preload("res://plugins/native/moon/kit.gd")
+const Layout := preload("res://plugins/native/moon/layout.gd")
+const Globe := preload("res://plugins/native/moon/globe.gd")
+const Cabin := preload("res://plugins/native/moon/cabin.gd")
+const Launch := preload("res://plugins/native/moon/launch.gd")
+const Relay := preload("res://plugins/native/moon/relay.gd")
+const Rover := preload("res://plugins/native/moon/rover.gd")
 const GUIDE := "Walk or drive around the Moon, or orbit the camera to find Earth. Build within the marked belt around the equator."
 const ROVER_BOARD := "Drive Lunar rover"
 const ROVER_EXIT := "Get off rover"
@@ -28,13 +28,13 @@ func activate(app, manager) -> void:
     manager.add_hook(ID,&"save_preferences",_save_rover)
     Items.register_kit(Kit)
     app.db.build_collections.Moon = {"locations":["moon"], "terms":"lunar moon space", "layouts":[]}
-    var areas: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://plugins/external/moon/areas.json"))
+    var areas: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://plugins/native/moon/areas.json"))
     _landscape = areas["@moon"]
     var size: Array = _landscape.size
     _landscape.size = Vector2(size[0], size[1])
     app.locations.register(self, {"id":"moon", "name":"Moon", "instance_name":L10n.text("Moon base"), "icon":"moon",
-        "badge_path":"res://assets/badges/dock_moon.svg",
-        "ribbon":&"desktop.dock_moon", "edge":&"desktop.dock_moon_edge",
+        "badge_texture":Kit.Models.texture("badge.svg"),
+        "ribbon":&"plugins.nooken.moon.ribbon", "edge":&"plugins.nooken.moon.edge",
         "area":"@moon", "spawn":SPAWN}, areas)
 
 

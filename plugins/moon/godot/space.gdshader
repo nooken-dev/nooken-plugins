@@ -1,7 +1,7 @@
 shader_type spatial;
 render_mode unshaded, cull_disabled, fog_disabled, shadows_disabled;
 
-#include "res://plugins/external/moon/comet.gdshaderinc"
+#include "res://plugins/native/moon/comet.gdshaderinc"
 
 uniform float elapsed = 0.;
 uniform mat3 comet_axes;

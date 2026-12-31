@@ -2,8 +2,8 @@ extends Node3D
 ## A short transfer for enclosed spaces. The pad, light and orbiting ice
 ## live in the room. The lens bends the scene around the actual traveller.
 signal finished
-const Kit := preload("res://plugins/external/moon/kit.gd")
-const Motes := preload("res://plugins/external/moon/motes.gd")
+const Kit := preload("res://plugins/native/moon/kit.gd")
+const Motes := preload("res://plugins/native/moon/motes.gd")
 const HALF := .72
 var elapsed := 0.
 var _stage
@@ -14,7 +14,7 @@ var _camera: Transform3D
 var _pad: Node3D
 var _field := MeshInstance3D.new()
 var _column := ShaderMaterial.new()
-var _sparks := Motes.new(preload("res://plugins/external/moon/relay_dust.gdshader"),5.)
+var _sparks := Motes.new(preload("res://plugins/native/moon/relay_dust.gdshader"),5.)
 var _beam := ShaderMaterial.new()
 var _screen := ColorRect.new()
 var _lamp := OmniLight3D.new()
@@ -30,16 +30,16 @@ func _ready() -> void:
     add_child(_lamp)
     _field.mesh = Kit.Models.mesh(&"conduit")
     _field.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-    _column.shader = preload("res://plugins/external/moon/conduit.gdshader")
+    _column.shader = preload("res://plugins/native/moon/conduit.gdshader")
     _column.render_priority = 125
     _field.material_override = _column
     add_child(_field)
     _sparks.paint.render_priority = 126
     add_child(_sparks)
-    _beam.shader = preload("res://plugins/external/moon/relay.gdshader")
+    _beam.shader = preload("res://plugins/native/moon/relay.gdshader")
     # Refract the finished frame, including glass and translucent sparks.
     # This also gives both rooms the same colour response inside the gate.
-    _beam.set_shader_parameter("field",preload("res://plugins/external/moon/launch.gd").noise_field())
+    _beam.set_shader_parameter("field",preload("res://plugins/native/moon/launch.gd").noise_field())
     _screen.material = _beam
     _screen.mouse_filter = Control.MOUSE_FILTER_IGNORE
     _screen.hide()

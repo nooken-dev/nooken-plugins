@@ -1,7 +1,7 @@
 extends RefCounted
-const Models := preload("res://plugins/external/moon/models.gd")
-const Kit := preload("res://plugins/external/moon/kit.gd")
-const Heavens := preload("res://plugins/external/moon/heavens.gd")
+const Models := preload("res://plugins/native/moon/models.gd")
+const Kit := preload("res://plugins/native/moon/kit.gd")
+const Heavens := preload("res://plugins/native/moon/heavens.gd")
 
 
 static func furnish(db, room: String) -> Array:

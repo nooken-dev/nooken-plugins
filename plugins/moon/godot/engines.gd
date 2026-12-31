@@ -1,7 +1,7 @@
 extends Node3D
 ## Deterministic ballistic dust and incandescent sparks. A single instanced
 ## draw per material, with no particle simulation left behind on landing.
-const Models := preload("res://plugins/external/moon/models.gd")
+const Models := preload("res://plugins/native/moon/models.gd")
 var _dust: MultiMesh
 var _sparks: MultiMesh
 var _exhaust: MeshInstance3D
@@ -15,7 +15,7 @@ func _ready() -> void:
     _exhaust.mesh = Models.mesh(&"exhaust")
     _exhaust.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
     var paint := ShaderMaterial.new()
-    paint.shader=preload("res://plugins/external/moon/plume.gdshader")
+    paint.shader=preload("res://plugins/native/moon/plume.gdshader")
     _exhaust.material_override=paint
     add_child(_exhaust)
     _glow=OmniLight3D.new()

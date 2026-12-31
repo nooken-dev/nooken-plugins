@@ -2,13 +2,13 @@ extends Node3D
 ## Map x and z are arc lengths at the equator and along a meridian. Keep
 ## the avatar at the origin of its local tangent plane and roll one common
 ## frame under it. Furnishings and their pick volumes are projected once.
-const Kit := preload("res://plugins/external/moon/kit.gd")
-const Terrain := preload("res://plugins/external/moon/terrain.gd")
-const Heavens := preload("res://plugins/external/moon/heavens.gd")
-const Suit := preload("res://plugins/external/moon/suit.gd")
-const Dust := preload("res://plugins/external/moon/dust.gd")
-const Models := preload("res://plugins/external/moon/models.gd")
-const RoverTracks := preload("res://plugins/external/moon/rover_tracks.gd")
+const Kit := preload("res://plugins/native/moon/kit.gd")
+const Terrain := preload("res://plugins/native/moon/terrain.gd")
+const Heavens := preload("res://plugins/native/moon/heavens.gd")
+const Suit := preload("res://plugins/native/moon/suit.gd")
+const Dust := preload("res://plugins/native/moon/dust.gd")
+const Models := preload("res://plugins/native/moon/models.gd")
+const RoverTracks := preload("res://plugins/native/moon/rover_tracks.gd")
 const RADIUS := 60. / PI
 var dishes: Array[Node3D] = []
 var _stage
@@ -93,7 +93,7 @@ static func _focus_plane() -> MeshInstance3D:
     plane.extra_cull_margin = 2.
     plane.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
     var material := ShaderMaterial.new()
-    material.shader = preload("res://plugins/external/moon/focus.gdshader")
+    material.shader = preload("res://plugins/native/moon/focus.gdshader")
     material.render_priority = -112
     plane.material_override = material
     return plane

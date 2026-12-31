@@ -1,7 +1,7 @@
 extends RefCounted
 ## Mount the fitted shell and front visor on the player head joint.
-const Models := preload("res://plugins/external/moon/models.gd")
-const Kit := preload("res://plugins/external/moon/kit.gd")
+const Models := preload("res://plugins/native/moon/models.gd")
+const Kit := preload("res://plugins/native/moon/kit.gd")
 static var _shell: ArrayMesh
 static var _visor: ArrayMesh
 
@@ -22,7 +22,7 @@ static func helmet() -> MeshInstance3D:
     dome.mesh = _visor
     dome.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
     var glass := ShaderMaterial.new()
-    glass.shader = preload("res://plugins/external/moon/visor.gdshader")
+    glass.shader = preload("res://plugins/native/moon/visor.gdshader")
     dome.material_override = glass
     shell.add_child(dome)
     return shell
